@@ -19,7 +19,7 @@ function FloatingPaths({ position }: { position: number }) {
 
   return (
     <div className="absolute inset-0 pointer-events-none">
-      <svg className="w-full h-full text-slate-950/20" viewBox="0 0 696 316" fill="none">
+      <svg className="w-full h-full text-slate-950 dark:text-white" viewBox="0 0 696 316" fill="none">
         <title>Background Paths</title>
         {paths.map((path) => (
           <motion.path
@@ -37,6 +37,7 @@ function FloatingPaths({ position }: { position: number }) {
             transition={{
               duration: 20 + Math.random() * 10,
               repeat: Number.POSITIVE_INFINITY,
+              repeatType: "loop",
               ease: "linear",
             }}
           />
@@ -47,73 +48,74 @@ function FloatingPaths({ position }: { position: number }) {
 }
 
 export default function Hero() {
+  const words = "AI that Leads Your Meetings—Not Just Logs Them".split(" ")
+
   return (
-    <section className="relative min-h-[80vh] w-full flex items-center justify-center overflow-hidden px-4 py-16 md:py-24 lg:py-32">
-      {/* Animated Background */}
+    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
         <FloatingPaths position={1} />
         <FloatingPaths position={-1} />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-6xl mx-auto text-center">
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.5 }}>
-          {/* Single Line Text Layout */}
-          <div className="mb-8">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-              {["AI", "that", "helps", "you", "during", "meetings,", "not", "after"].map((word, wordIndex) => (
-                <motion.span
-                  key={wordIndex}
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: wordIndex * 0.1,
-                    type: "spring",
-                    stiffness: 100,
-                    damping: 12,
-                  }}
-                  className="inline-block mr-3 last:mr-0"
-                >
-                  {word}
-                </motion.span>
-              ))}
-            </h1>
-          </div>
+      <div className="relative z-10 container mx-auto px-4 md:px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="max-w-5xl mx-auto"
+        >
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 tracking-tight">
+            {words.map((word, wordIndex) => (
+              <span key={wordIndex} className="inline-block mr-3 last:mr-0">
+                {word.split("").map((letter, letterIndex) => (
+                  <motion.span
+                    key={`${wordIndex}-${letterIndex}`}
+                    initial={{ y: 15, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      delay: wordIndex * 0.1 + letterIndex * 0.03,
+                      type: "spring",
+                      stiffness: 150,
+                      damping: 25,
+                    }}
+                    className="inline-block text-gray-900"
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </span>
+            ))}
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
-            className="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto leading-relaxed"
+            transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
+            className="text-lg md:text-xl text-gray-700 mb-12 max-w-4xl mx-auto font-semibold leading-relaxed"
           >
-            Cluely uses your screen and audio to provide intelligence
-            <br />
-            during meetings, sales calls, and everything on your computer.
+            Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and
+            books next steps—all in real time.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.3, duration: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+            transition={{ delay: 1.2, duration: 0.6, ease: "easeOut" }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <div className="inline-block group relative bg-gradient-to-b from-blue-600/10 to-purple-600/10 p-px rounded-2xl backdrop-blur-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <Button className="rounded-[1.15rem] px-8 py-3 text-lg font-semibold backdrop-blur-md bg-gray-900 hover:bg-gray-800 text-white transition-all duration-300 group-hover:-translate-y-0.5 border border-gray-800/20">
-                <span className="opacity-90 group-hover:opacity-100 transition-opacity">See it in action</span>
-                <span className="ml-3 opacity-70 group-hover:opacity-100 group-hover:translate-x-1.5 transition-all duration-300">
-                  →
-                </span>
-              </Button>
-            </div>
-
-            <div className="inline-block group relative bg-gradient-to-b from-white/50 to-blue-50/50 p-px rounded-2xl backdrop-blur-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <Button
-                variant="outline"
-                className="rounded-[1.15rem] px-8 py-3 text-lg font-semibold backdrop-blur-md bg-white/90 hover:bg-white/100 text-gray-900 transition-all duration-300 group-hover:-translate-y-0.5 border border-blue-200/50"
-              >
-                <span className="opacity-90 group-hover:opacity-100 transition-opacity">Book a demo</span>
-              </Button>
-            </div>
+            <Button
+              size="lg"
+              className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            >
+              Try Rixie Free
+            </Button>
+            <Button
+              variant="ghost"
+              size="lg"
+              className="text-gray-700 hover:text-gray-900 px-8 py-4 text-lg font-semibold rounded-xl hover:bg-white/50 transition-all duration-300"
+            >
+              See How It Works
+            </Button>
           </motion.div>
         </motion.div>
       </div>

@@ -1,30 +1,30 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Lexend } from "next/font/google" // Import Lexend font
+import { Lexend } from "next/font/google"
 import "./globals.css"
 
-const lexend = Lexend({ subsets: ["latin"] }) // Initialize Lexend font
+const lexend = Lexend({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Cluely - AI that helps before you even ask",
+  title: "Rixie - AI that Leads Your Meetings—Not Just Logs Them",
   description:
-    "Cluely uses your screen and audio to provide intelligence during meetings, sales calls, and everything on your computer.",
-  keywords: "AI assistant, proactive AI, screen monitoring, meeting assistant, sales calls",
-  authors: [{ name: "Cluely Team" }],
+    "Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
+  keywords: "AI sales rep, meeting assistant, autonomous host, sales automation, voice AI",
+  authors: [{ name: "Rixie Team" }],
   openGraph: {
-    title: "Cluely - AI that helps before you even ask",
+    title: "Rixie - AI that Leads Your Meetings—Not Just Logs Them",
     description:
-      "Cluely uses your screen and audio to provide intelligence during meetings, sales calls, and everything on your computer.",
+      "Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cluely - AI that helps before you even ask",
+    title: "Rixie - AI that Leads Your Meetings—Not Just Logs Them",
     description:
-      "Cluely uses your screen and audio to provide intelligence during meetings, sales calls, and everything on your computer.",
+      "Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
   },
-    generator: 'v0.dev'
+  generator: "v0.dev",
 }
 
 export default function RootLayout({
@@ -34,7 +34,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={lexend.className}>{children}</body> {/* Apply Lexend font */}
+      <body className={lexend.className}>{children}</body>
     </html>
   )
 }

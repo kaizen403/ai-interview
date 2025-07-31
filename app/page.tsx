@@ -1,5 +1,13 @@
 import Header from "./components/Header"
-import Hero from "./components/components/Hero"
+import Hero from "./components/Hero"
+import Features from "./components/Features"
+import KeyBenefits from "./components/KeyBenefits"
+import HowItWorks from "./components/HowItWorks"
+import Comparison from "./components/Comparison"
+import Pricing from "./components/Pricing"
+import Testimonials from "./components/Testimonials"
+import FAQ from "./components/FAQ"
+import FinalCTA from "./components/FinalCTA"
 import Footer from "./components/Footer"
 
 export default function Home() {
@@ -8,6 +16,14 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Features />
+        <KeyBenefits />
+        <HowItWorks />
+        <Comparison />
+        <Pricing />
+        <Testimonials />
+        <FAQ />
+        <FinalCTA />
       </main>
       <Footer />
     </div>
