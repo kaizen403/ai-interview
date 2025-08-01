@@ -4,46 +4,41 @@ import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { Check } from "lucide-react"
 
-const pricingPlans = [
+type Plan = { name: string; features: string[] }
+
+const pricingPlans: Plan[] = [
   {
-    name: "Free",
-    price: "$0",
-    description: "5 meetings / wk, basic AI",
-    cta: "Kick-the-tires",
-    features: ["5 meetings per week", "Basic AI responses", "Meeting transcripts", "Email support"],
-    popular: false,
+    name: "Individual",
+    features: [
+      "1 AI sales rep",
+      "Unlimited meetings",
+      "Real-time transcription",
+      "Meeting notes & recap",
+      "Email support",
+    ],
   },
   {
-    name: "Pro",
-    price: "$19",
-    description: "Unlimited AI, 1 rep",
-    cta: "Solo closers",
-    features: ["Unlimited meetings", "Advanced AI responses", "1 AI sales rep", "CRM integration", "Priority support"],
-    popular: true,
-  },
-  {
-    name: "Team",
-    price: "$49",
-    description: "Shared KB, 5 reps",
-    cta: "Start-ups & SMBs",
-    features: ["Everything in Pro", "5 AI sales reps", "Shared knowledge base", "Team analytics", "Custom playbooks"],
-    popular: false,
+    name: "Small Business",
+    features: [
+      "Up to 5 AI sales reps",
+      "Shared knowledge base",
+      "CRM integration",
+      "Post-call actions & tasks",
+      "On-the-go suggestions",
+      "Priority support",
+    ],
   },
   {
     name: "Enterprise",
-    price: "Custom",
-    description: "Unlimited",
-    cta: "Large orgs / on-prem",
     features: [
-      "Unlimited everything",
-      "On-premise deployment",
+      "Unlimited AI reps",
+      "On-premise / VPC deployment",
       "Custom integrations",
-      "Dedicated support",
-      "SLA guarantees",
+      "Real-time transcription & analytics",
+      "Post-call actions workflow",
+      "Dedicated CSM & SLA",
     ],
-    popular: false,
   },
 ]
 
@@ -52,65 +47,43 @@ export default function Pricing() {
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section id="pricing" className="py-16 md:py-24 bg-white" ref={ref}>
-      <div className="container mx-auto px-4 max-w-7xl">
+    <section id="pricing" className="ocean-bg py-16 md:py-24 relative overflow-hidden" ref={ref}>
+      {/* subtle overlay shade */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#002B4C]/30 to-transparent" />
+
+      <div className="container mx-auto px-4 max-w-6xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Pricing</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">Choose the perfect plan for your sales team</p>
-          <p className="text-sm text-gray-500">All paid plans start with a 14-day Pro trial.</p>
+          <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">Pricing</h2>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto mb-8">
+            Choose the perfect plan for your organisation
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {pricingPlans.map((plan, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          {pricingPlans.map((plan, idx) => (
             <motion.div
               key={plan.name}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{
-                duration: 0.6,
-                ease: "easeOut",
-                delay: index * 0.1,
-              }}
-              className={`relative p-8 rounded-2xl border-2 transition-all duration-300 hover:shadow-lg hover:shadow-blue-100 ${
-                plan.popular ? "border-blue-500 bg-blue-50" : "border-gray-200 bg-white hover:border-blue-200"
-              }`}
+              transition={{ duration: 0.6, ease: "easeOut", delay: idx * 0.1 }}
+              className="p-8 rounded-2xl border-2 border-white/20 bg-white/5 backdrop-blur-lg shadow-lg flex flex-col items-center"
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
-                    Most Popular
-                  </span>
-                </div>
-              )}
+              <h3 className="text-2xl font-bold text-white mb-6">{plan.name}</h3>
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white w-full max-w-xs">
+                Contact&nbsp;Us
+              </Button>
 
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
-                <div className="mb-4">
-                  <span className="text-4xl font-bold text-gray-900">{plan.price}</span>
-                  {plan.price !== "Custom" && <span className="text-gray-600">/month</span>}
-                </div>
-                <p className="text-gray-600 mb-6">{plan.description}</p>
-                <Button
-                  className={`w-full ${
-                    plan.popular
-                      ? "bg-blue-600 hover:bg-blue-700 text-white"
-                      : "bg-gray-900 hover:bg-gray-800 text-white"
-                  }`}
-                >
-                  {plan.cta}
-                </Button>
-              </div>
-
-              <ul className="space-y-3">
-                {plan.features.map((feature, featureIndex) => (
-                  <li key={featureIndex} className="flex items-center gap-3">
-                    <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">{feature}</span>
+              {/* features */}
+              <ul className="space-y-2 mt-6 text-sm text-white/80 text-left w-full max-w-xs">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2">
+                    <span className="h-1.5 w-1.5 mt-2 rounded-full bg-blue-400" />
+                    {f}
                   </li>
                 ))}
               </ul>

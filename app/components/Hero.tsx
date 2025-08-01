@@ -14,12 +14,12 @@ function FloatingPaths({ position }: { position: number }) {
       684 - i * 5 * position
     } ${875 - i * 6} ${684 - i * 5 * position} ${875 - i * 6}`,
     color: `rgba(15,23,42,${0.1 + i * 0.03})`,
-    width: 0.5 + i * 0.03,
+    width: 0.2 + i * 0.015,
   }))
 
   return (
     <div className="absolute inset-0 pointer-events-none">
-      <svg className="w-full h-full text-slate-950 dark:text-white" viewBox="0 0 696 316" fill="none">
+      <svg className="w-full h-full text-blue-800" viewBox="0 0 696 316" fill="none">
         <title>Background Paths</title>
         {paths.map((path) => (
           <motion.path
@@ -27,11 +27,11 @@ function FloatingPaths({ position }: { position: number }) {
             d={path.d}
             stroke="currentColor"
             strokeWidth={path.width}
-            strokeOpacity={0.1 + path.id * 0.03}
+            strokeOpacity={0.05 + path.id * 0.015}
             initial={{ pathLength: 0.3, opacity: 0.6 }}
             animate={{
               pathLength: 1,
-              opacity: [0.3, 0.6, 0.3],
+              opacity: [0.15, 0.3, 0.15],
               pathOffset: [0, 1, 0],
             }}
             transition={{
@@ -48,7 +48,15 @@ function FloatingPaths({ position }: { position: number }) {
 }
 
 export default function Hero() {
-  const words = "AI that Leads Your Meetings—Not Just Logs Them".split(" ")
+  const words = "AI that Leads Your Meetings, Not Just Logs Them".split(" ")
+
+  const openCalendly = () => {
+    if (typeof window !== 'undefined' && (window as any).Calendly) {
+      (window as any).Calendly.initPopupWidget({
+        url: 'https://calendly.com/rishivhavle21/15-mins-demo'
+      });
+    }
+  };
 
   return (
     <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
@@ -64,7 +72,7 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="max-w-5xl mx-auto"
         >
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-8 tracking-tight">
             {words.map((word, wordIndex) => (
               <span key={wordIndex} className="inline-block mr-3 last:mr-0">
                 {word.split("").map((letter, letterIndex) => (
@@ -78,7 +86,7 @@ export default function Hero() {
                       stiffness: 150,
                       damping: 25,
                     }}
-                    className="inline-block text-gray-900"
+                    className="inline-block text-black"
                   >
                     {letter}
                   </motion.span>
@@ -91,7 +99,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
-            className="text-lg md:text-xl text-gray-700 mb-12 max-w-4xl mx-auto font-semibold leading-relaxed"
+            className="text-lg md:text-xl text-gray-900 mb-12 max-w-4xl mx-auto font-light tracking-tight leading-relaxed"
           >
             Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and
             books next steps—all in real time.
@@ -106,8 +114,9 @@ export default function Hero() {
             <Button
               size="lg"
               className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              onClick={openCalendly}
             >
-              Try Rixie Free
+              Book Demo
             </Button>
             <Button
               variant="ghost"

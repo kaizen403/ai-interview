@@ -1,177 +1,162 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { useInView } from "framer-motion"
+import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { Bot, MessageSquare, Shield, Share, FileText, Clock } from "lucide-react"
+import {
+  Bot,
+  MessageSquare,
+  Shield,
+  Share,
+  FileText,
+  Clock,
+  Mic,
+  Video,
+  Phone,
+} from "lucide-react"
 
+/* --------------------------------------------------------------------------- */
+/* Data                                                                        */
+/* --------------------------------------------------------------------------- */
 const features = [
   {
     icon: Bot,
-    title: "Autonomous Host",
-    description: "Joins and runs the meeting end-to-end, no human required.",
-    size: "large",
+    title: "AI Sales Rep",
+    description:
+      "Joins Google Meet, Zoom, or Teams and runs the entire sales call end-to-end.",
+    large: true,
   },
   {
     icon: MessageSquare,
     title: "Human-Like Conversation",
     description: "Speaks naturally, answers questions, adapts in real time.",
-    size: "small",
   },
   {
     icon: Shield,
     title: "Smart Objection Handling",
-    description: "Turns 'no' into 'yes' with proven rebuttals.",
-    size: "small",
+    description: "Turns “no” into “yes” with proven rebuttals.",
   },
   {
     icon: Share,
     title: "Instant Deck & Doc Sharing",
     description: "Displays slides or drops PDFs on cue—zero scramble.",
-    size: "medium",
   },
   {
     icon: FileText,
     title: "Auto Notes + CRM Sync",
     description: "Real-time transcript, instant summary, CRM tasks.",
-    size: "medium",
   },
   {
     icon: Clock,
     title: "24/7 Infinite Scale",
     description: "Deploy unlimited AI reps worldwide—no hiring gaps.",
-    size: "large",
+    wide: true,
   },
 ]
 
+/* --------------------------------------------------------------------------- */
+/* Tiny frosted-glass Google-Meet mock-up (only Jamie + Rixie AI)              */
+/* --------------------------------------------------------------------------- */
+function GlassGoogleMeet() {
+  return (
+    <div className="w-full max-w-sm mt-auto aspect-video rounded-2xl overflow-hidden bg-white/5 backdrop-blur-lg border border-white/15 shadow-lg flex flex-col">
+      {/* Google Meet badge */}
+      <div className="flex items-center gap-2 text-xs font-medium text-white/85 bg-white/10 backdrop-blur-sm px-2 py-1 rounded-full m-3">
+        <Video className="w-3 h-3" />
+        <span>Google Meet</span>
+      </div>
+
+      {/* 2-person grid fills the remaining space */}
+      <div className="flex-1 grid grid-cols-2 gap-1 p-2 pt-4">
+        {/* Jamie */}
+        <div className="flex items-center justify-center bg-white/10 backdrop-blur-sm rounded-lg text-white text-sm">
+          Jamie
+        </div>
+
+        {/* You / Rixie AI */}
+        <div className="flex items-center justify-center bg-indigo-400/20 backdrop-blur-sm rounded-lg text-white font-semibold text-sm">
+          Rixie AI
+        </div>
+      </div>
+
+      {/* Control bar */}
+      <div className="bg-white/10 backdrop-blur-sm flex items-center justify-center gap-6 py-2 text-white/80">
+        <Mic className="w-4 h-4" />
+        <Phone className="w-4 h-4 rotate-135" />
+        <Video className="w-4 h-4" />
+      </div>
+    </div>
+  )
+}
+
+/* --------------------------------------------------------------------------- */
+/* Features Section                                                            */
+/* --------------------------------------------------------------------------- */
 export default function Features() {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
+  const inView = useInView(ref, { once: true, margin: "-80px" })
 
   return (
-    <section id="features" className="py-16 md:py-20 bg-white" ref={ref}>
-      <div className="container mx-auto px-4 max-w-6xl">
+    <section id="features" ref={ref} className="ocean-bg pt-20 md:pt-24 pb-24 relative overflow-hidden">
+      {/* Different shade overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#00172B]/10 via-[#00172B]/25 to-[#002B4C]/50"></div>
+      <div className="container mx-auto px-4 max-w-6xl relative z-10">
+        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          animate={inView ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Features</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">
+            Features
+          </h2>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto">
             Everything you need to transform your sales meetings with AI
           </p>
         </motion.div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 h-[600px] md:h-[400px]">
-          {/* Autonomous Host - Large (spans 2x2) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0 * 0.3 }}
-            className="col-span-2 row-span-2 group"
-          >
-            <div className="h-full p-6 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="mb-4">
-                <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center group-hover:bg-gray-100 transition-colors duration-300">
-                  <Bot className="h-5 w-5 text-gray-700" />
+        {/* Glass card grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 grid-flow-dense">
+          {features.map((f, i) => (
+            <motion.div
+              key={f.title}
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.4, delay: i * 0.08, ease: "easeOut" }}
+              className={[
+                f.large ? "col-span-2 row-span-2" : "",
+                f.wide ? "col-span-2 md:col-span-4" : "",
+              ].join(" ")}
+            >
+              <div className="h-full p-6 bg-white/5 backdrop-blur-lg border border-white/15 rounded-3xl shadow-lg flex flex-col">
+                {/* Icon */}
+                <div className="mb-4">
+                  <div className="w-9 h-9 rounded-lg bg-white/15 backdrop-blur-sm flex items-center justify-center">
+                    <f.icon className="h-5 w-5 text-white" />
+                  </div>
                 </div>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">{features[0].title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed flex-1">{features[0].description}</p>
-            </div>
-          </motion.div>
 
-          {/* Human-Like Conversation - Small */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 1 * 0.3 }}
-            className="col-span-1 row-span-1 group"
-          >
-            <div className="h-full p-4 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="mb-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center group-hover:bg-gray-100 transition-colors duration-300">
-                  <MessageSquare className="h-4 w-4 text-gray-700" />
-                </div>
-              </div>
-              <h3 className="text-sm font-bold text-gray-900 mb-1">{features[1].title}</h3>
-              <p className="text-gray-600 text-xs leading-relaxed flex-1">{features[1].description}</p>
-            </div>
-          </motion.div>
+                {/* Text */}
+                <h3
+                  className={`${
+                    f.large ? "text-xl" : "text-sm"
+                  } font-semibold text-white mb-2`}
+                >
+                  {f.title}
+                </h3>
+                <p
+                  className={`${
+                    f.large ? "text-sm" : "text-xs"
+                  } text-white/70 leading-relaxed flex-1`}
+                >
+                  {f.description}
+                </p>
 
-          {/* Smart Objection Handling - Small */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 2 * 0.3 }}
-            className="col-span-1 row-span-1 group"
-          >
-            <div className="h-full p-4 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="mb-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center group-hover:bg-gray-100 transition-colors duration-300">
-                  <Shield className="h-4 w-4 text-gray-700" />
-                </div>
+                {/* Meet mock-up only in the big card */}
+                {f.large && <GlassGoogleMeet />}
               </div>
-              <h3 className="text-sm font-bold text-gray-900 mb-1">{features[2].title}</h3>
-              <p className="text-gray-600 text-xs leading-relaxed flex-1">{features[2].description}</p>
-            </div>
-          </motion.div>
-
-          {/* Instant Deck & Doc Sharing - Medium */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 3 * 0.3 }}
-            className="col-span-1 row-span-1 group"
-          >
-            <div className="h-full p-4 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="mb-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center group-hover:bg-gray-100 transition-colors duration-300">
-                  <Share className="h-4 w-4 text-gray-700" />
-                </div>
-              </div>
-              <h3 className="text-sm font-bold text-gray-900 mb-1">{features[3].title}</h3>
-              <p className="text-gray-600 text-xs leading-relaxed flex-1">{features[3].description}</p>
-            </div>
-          </motion.div>
-
-          {/* Auto Notes + CRM Sync - Medium */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 4 * 0.3 }}
-            className="col-span-1 row-span-1 group"
-          >
-            <div className="h-full p-4 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="mb-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center group-hover:bg-gray-100 transition-colors duration-300">
-                  <FileText className="h-4 w-4 text-gray-700" />
-                </div>
-              </div>
-              <h3 className="text-sm font-bold text-gray-900 mb-1">{features[4].title}</h3>
-              <p className="text-gray-600 text-xs leading-relaxed flex-1">{features[4].description}</p>
-            </div>
-          </motion.div>
-
-          {/* 24/7 Infinite Scale - Large (spans 2x1) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 5 * 0.3 }}
-            className="col-span-2 row-span-1 group"
-          >
-            <div className="h-full p-4 rounded-2xl bg-gray-50 border border-gray-200 hover:border-gray-300 hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col">
-              <div className="mb-3">
-                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center group-hover:bg-gray-100 transition-colors duration-300">
-                  <Clock className="h-4 w-4 text-gray-700" />
-                </div>
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">{features[5].title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed flex-1">{features[5].description}</p>
-            </div>
-          </motion.div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

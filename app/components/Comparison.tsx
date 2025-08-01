@@ -26,11 +26,7 @@ const comparisonData = [
     rixie: { status: "check", text: "Unlimited*" },
     cluely: { status: "x", text: "5 daily on Free" },
   },
-  {
-    feature: "Price / Team plan",
-    rixie: { status: "check", text: "$49 / 5 users" },
-    cluely: { status: "x", text: "$200 / team" },
-  },
+
 ]
 
 const StatusIcon = ({ status }: { status: string }) => {
@@ -51,25 +47,27 @@ export default function Comparison() {
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section id="comparison" className="py-16 md:py-24 bg-gray-50" ref={ref}>
-      <div className="container mx-auto px-4 max-w-4xl">
+    <section id="comparison" className="ocean-bg py-16 md:py-24 relative overflow-hidden" ref={ref}>
+      {/* Different shade overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#003E73]/40 via-[#002B4C]/25 to-[#00172B]/10"></div>
+      <div className="container mx-auto px-4 max-w-4xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Cluely vs Rixie</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">Cluely vs Rixie</h2>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto">
             See how Rixie compares to traditional meeting assistants
           </p>
         </motion.div>
 
-        <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
-          <div className="grid grid-cols-3 bg-gray-100 p-4 font-semibold text-gray-900">
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg overflow-hidden">
+          <div className="grid grid-cols-3 bg-white/20 backdrop-blur-sm p-4 font-semibold text-white">
             <div></div>
             <div className="text-center">
-              <span className="text-blue-600 font-bold">Rixie</span>
+              <span className="text-blue-300 font-bold">Rixie</span>
             </div>
             <div className="text-center">Cluely</div>
           </div>
@@ -84,16 +82,16 @@ export default function Comparison() {
                 ease: "easeOut",
                 delay: index * 0.1,
               }}
-              className="grid grid-cols-3 p-4 border-b border-gray-200 last:border-b-0 hover:bg-gray-50 transition-colors duration-200"
+              className="grid grid-cols-3 p-4 border-b border-white/20 last:border-b-0 hover:bg-white/10 transition-colors duration-200"
             >
-              <div className="font-medium text-gray-900">{row.feature}</div>
+              <div className="font-medium text-white">{row.feature}</div>
               <div className="flex items-center justify-center gap-2">
                 <StatusIcon status={row.rixie.status} />
-                <span className="text-sm text-gray-700">{row.rixie.text}</span>
+                <span className="text-sm text-white/80">{row.rixie.text}</span>
               </div>
               <div className="flex items-center justify-center gap-2">
                 <StatusIcon status={row.cluely.status} />
-                <span className="text-sm text-gray-700">{row.cluely.text}</span>
+                <span className="text-sm text-white/80">{row.cluely.text}</span>
               </div>
             </motion.div>
           ))}
@@ -103,7 +101,7 @@ export default function Comparison() {
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.8 }}
-          className="text-sm text-gray-600 mt-4 text-center"
+          className="text-sm text-white/60 mt-4 text-center"
         >
           *"Unlimited" within fair-use policy on Pro & Team tiers.
         </motion.p>

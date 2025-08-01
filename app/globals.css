@@ -84,14 +84,20 @@ html {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Curvy gradient background */
+.ocean-bg {
+  position: relative;
+  color: #f0f8ff; /* default text color */
+  background: 
+    radial-gradient(ellipse at 20% 80%, rgba(0, 112, 193, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 112, 193, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 40%, rgba(0, 112, 193, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, #00172B 0%, #002B4C 25%, #003E73 50%, #002B4C 75%, #00172B 100%);
+  background-size: 100% 100%;
+
+  background-attachment: fixed;
+}
+
+.ocean-bg * {
+  color: #f0f8ff !important; /* force white-ish text over dark bg */
 }

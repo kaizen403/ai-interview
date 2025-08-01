@@ -42,16 +42,18 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-white" ref={ref}>
-      <div className="container mx-auto px-4 max-w-4xl">
+    <section id="faq" className="ocean-bg py-16 md:py-24 relative overflow-hidden" ref={ref}>
+      {/* Darker shade overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#00172B]/20 via-[#002B4C]/40 to-[#003E73]/70"></div>
+      <div className="container mx-auto px-4 max-w-4xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">FAQ</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">Frequently asked questions about Rixie</p>
+          <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">FAQ</h2>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto">Frequently asked questions about Rixie</p>
         </motion.div>
 
         <div className="space-y-4">
@@ -65,16 +67,16 @@ export default function FAQ() {
                 ease: "easeOut",
                 delay: index * 0.1,
               }}
-              className="border border-gray-200 rounded-xl overflow-hidden"
+              className="border border-white/20 rounded-xl overflow-hidden"
             >
               <button
                 onClick={() => toggleFAQ(index)}
-                className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200"
+                className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-white/10 transition-colors duration-200"
                 aria-expanded={openIndex === index}
               >
-                <span className="font-semibold text-gray-900 pr-4">{faq.question}</span>
+                <span className="font-semibold text-white pr-4">{faq.question}</span>
                 <ChevronDown
-                  className={`h-5 w-5 text-gray-500 transition-transform duration-200 ${
+                  className={`h-5 w-5 text-white/60 transition-transform duration-200 ${
                     openIndex === index ? "rotate-180" : ""
                   }`}
                 />
@@ -88,7 +90,7 @@ export default function FAQ() {
                 transition={{ duration: 0.3, ease: "easeInOut" }}
                 className="overflow-hidden"
               >
-                <div className="px-6 pb-4 text-gray-600 leading-relaxed">{faq.answer}</div>
+                <div className="px-6 pb-4 text-white/70 leading-relaxed">{faq.answer}</div>
               </motion.div>
             </motion.div>
           ))}

@@ -5,14 +5,12 @@ import KeyBenefits from "./components/KeyBenefits"
 import HowItWorks from "./components/HowItWorks"
 import Comparison from "./components/Comparison"
 import Pricing from "./components/Pricing"
-import Testimonials from "./components/Testimonials"
 import FAQ from "./components/FAQ"
-import FinalCTA from "./components/FinalCTA"
 import Footer from "./components/Footer"
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-blue-100 to-purple-50">
+    <div className="min-h-screen ocean-bg relative">
       <Header />
       <main>
         <Hero />
@@ -21,9 +19,7 @@ export default function Home() {
         <HowItWorks />
         <Comparison />
         <Pricing />
-        <Testimonials />
         <FAQ />
-        <FinalCTA />
       </main>
       <Footer />
     </div>
