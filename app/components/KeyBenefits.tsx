@@ -1,6 +1,6 @@
 "use client"
 import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 
 type Benefit = {
   title: string;
@@ -23,7 +23,7 @@ export default function KeyBenefits() {
   const inView = useInView(ref, { once: true, margin: "-80px" })
 
   return (
-    <section ref={ref} className="ocean-bg py-2 md:py-4 mb-8 md:mb-12 relative overflow-hidden">
+    <section ref={ref} className="ocean-bg py-6 md:py-10 mb-8 md:mb-12 relative overflow-hidden">
       {/* Subtle darker overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#00172B]/15 via-[#002B4C]/35 to-[#003E73]/60"></div>
       {/* Curvy background lines */}
@@ -100,7 +100,7 @@ export default function KeyBenefits() {
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-center text-3xl md:text-5xl font-light mb-3"
+          className="text-center text-3xl md:text-4xl font-light mb-4"
         >
           Key Benefits
         </motion.h2>
@@ -109,18 +109,14 @@ export default function KeyBenefits() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 0.75 } : undefined}
           transition={{ duration: 1, delay: 0.3 }}
-          className="text-center text-base font-light max-w-xl mx-auto mb-4"
+          className="text-center text-base font-light max-w-xl mx-auto mb-6"
         >
           Rixie streamlines every sales call with elegant, AI-powered automation.
         </motion.p>
 
-        {/* elegant minimal card grid */}
-        <motion.div
-          className="flex gap-4 md:gap-6 max-w-none"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, ease: "linear", duration: 30 }}
-        >
-          {[...benefits, ...benefits].map(({ title, description, pattern, shape }, idx) => (
+        {/* bento box grid layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 max-w-4xl mx-auto py-4">
+          {benefits.map(({ title, description, pattern, shape }, idx) => (
             <motion.div
               key={title}
               initial={{ opacity: 0, y: 20 }}
@@ -130,10 +126,14 @@ export default function KeyBenefits() {
                 y: -6,
                 transition: { duration: 0.3 }
               }}
-              className="relative w-[220px] md:w-[260px] h-24 md:h-28 group flex-shrink-0"
+              className="relative aspect-[3/2] group"
             >
               {/* main minimal card */}
-              <div className="relative h-full backdrop-blur-xl border border-white/10 shadow-2xl group-hover:shadow-3xl transition-all duration-500 rounded-2xl overflow-hidden"
+              <div className={`relative h-full backdrop-blur-xl border-r border-b border-white/10 shadow-2xl group-hover:shadow-3xl transition-all duration-500 overflow-hidden ${
+                idx % 3 === 2 ? 'border-r-0' : '' // Remove right border for last column
+              } ${
+                idx >= benefits.length - 3 ? 'border-b-0' : '' // Remove bottom border for last row
+              }`}
                    style={{
                      background: "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 100%)",
                      boxShadow: "0 8px 32px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.1)",
@@ -237,7 +237,7 @@ export default function KeyBenefits() {
                 
                 {/* content */}
                 <div className="flex flex-col justify-center items-center h-full px-4 py-6 text-center relative z-10">
-                  <h3 className="text-sm md:text-base font-medium mb-2 leading-tight text-white/90 group-hover:text-white transition-colors duration-300">
+                  <h3 className="text-base md:text-lg font-medium mb-2 leading-tight text-white/90 group-hover:text-white transition-colors duration-300">
                     {title}
                   </h3>
                   <p className="text-xs md:text-sm opacity-70 leading-relaxed text-white/70 group-hover:text-white/80 transition-colors duration-300">
@@ -246,11 +246,11 @@ export default function KeyBenefits() {
                 </div>
                 
                 {/* subtle hover glow */}
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-white/5"/>
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-white/5"/>
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

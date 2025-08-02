@@ -34,12 +34,12 @@ export default function HowItWorks() {
     <section id="how-it-works" className="ocean-bg pt-4 md:pt-6 pb-12 md:pb-16 relative overflow-hidden" ref={ref}>
       {/* Different shade overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#00172B]/10 via-[#002B4C]/30 to-[#003E73]/60"></div>
-              <div className="container mx-auto px-4 max-w-6xl relative z-10">
+      <div className="container mx-auto px-4 max-w-6xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">
             How Rixie Works
@@ -49,7 +49,7 @@ export default function HowItWorks() {
           </p>
         </motion.div>
 
-        <div className="flex flex-col lg:flex-row items-start justify-center gap-8 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
           {steps.map((step, index) => (
             <motion.div
               key={step.title}
@@ -61,7 +61,7 @@ export default function HowItWorks() {
                 ease: "easeOut",
               }}
               whileHover={{ y: -4 }}
-              className="relative flex flex-col items-center text-center max-w-xs"
+              className="relative flex flex-col items-center text-center max-w-xs w-full"
             >
               {/* Icon */}
               <div className="relative mb-6">
@@ -86,7 +86,7 @@ export default function HowItWorks() {
                   {/* Desktop horizontal arrow */}
                   <ArrowRight className="hidden lg:block absolute top-1/2 -right-8 transform -translate-y-1/2 h-6 w-6 text-white/60" />
                   {/* Mobile vertical arrow */}
-                  <ArrowDown className="lg:hidden mt-6 h-6 w-6 text-white/60" />
+                  <ArrowDown className="lg:hidden mt-6 mb-2 h-6 w-6 text-white/60" />
                 </>
               )}
 
