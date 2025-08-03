@@ -8,13 +8,13 @@ import { Calendar, Bot, Send, ArrowRight, ArrowDown } from "lucide-react"
 const steps = [
   {
     icon: Calendar,
-    title: "Invite Rixie",
+    title: "Invite Saleslift",
     description: "Add it to any calendar event.",
     step: "1",
   },
   {
     icon: Bot,
-    title: "Rixie Runs the Call",
+    title: "Saleslift Runs the Call",
     description: "Speaks, shares, and logs everything.",
     step: "2",
   },
@@ -42,7 +42,7 @@ export default function HowItWorks() {
           className="text-center mb-12 md:mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">
-            How Rixie Works
+            How Saleslift Works
           </h2>
           <p className="text-lg text-white/70 max-w-2xl mx-auto">
             Three simple steps to transform your sales meetings

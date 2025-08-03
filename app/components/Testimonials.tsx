@@ -7,12 +7,12 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 const testimonials = [
   {
-    quote: "Rixie closed two deals for me last week—while I was on vacation.",
+    quote: "Saleslift closed two deals for me last week—while I was on vacation.",
     author: "Jamie L.",
     title: "SaaS Founder",
   },
   {
-    quote: "Clients think I'm a genius; it's really Rixie feeding me answers.",
+    quote: "Clients think I'm a genius; it's really Saleslift feeding me answers.",
     author: "Priya K.",
     title: "Consultant",
   },
@@ -53,7 +53,7 @@ export default function Testimonials() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Testimonials</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">What our customers are saying about Rixie</p>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">What our customers are saying about Saleslift</p>
         </motion.div>
 
         <div className="relative">

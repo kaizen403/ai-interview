@@ -6,23 +6,23 @@ import "./globals.css"
 const lexend = Lexend({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Rixie - AI that Leads Your Meetings—Not Just Logs Them",
+  title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
   description:
-    "Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
+    "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
   keywords: "AI sales rep, meeting assistant, autonomous host, sales automation, voice AI",
-  authors: [{ name: "Rixie Team" }],
+  authors: [{ name: "Saleslift Team" }],
   openGraph: {
-    title: "Rixie - AI that Leads Your Meetings—Not Just Logs Them",
+    title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
     description:
-      "Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
+      "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rixie - AI that Leads Your Meetings—Not Just Logs Them",
+    title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
     description:
-      "Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
+      "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
   },
   generator: "v0.dev",
 }

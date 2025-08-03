@@ -101,7 +101,7 @@ export default function Hero() {
             transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
             className="text-lg md:text-xl text-gray-900 mb-12 max-w-4xl mx-auto font-light tracking-tight leading-relaxed"
           >
-            Rixie joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and
+            Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and
             books next steps—all in real time.
           </motion.p>
 

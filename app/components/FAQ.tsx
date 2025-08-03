@@ -7,8 +7,8 @@ import { ChevronDown } from "lucide-react"
 
 const faqs = [
   {
-    question: "Will attendees see Rixie?",
-    answer: "No. Rixie is invisible—no extra meeting tile, no screen-share artifact.",
+    question: "Will attendees see Saleslift?",
+    answer: "No. Saleslift is invisible—no extra meeting tile, no screen-share artifact.",
   },
   {
     question: "Which platforms are supported?",
@@ -23,8 +23,8 @@ const faqs = [
     answer: "Never. Upgrade only when you need more AI minutes.",
   },
   {
-    question: "Can Rixie handle custom scripts?",
-    answer: "Upload FAQs, pricing sheets, or playbooks—Rixie uses them live.",
+    question: "Can Saleslift handle custom scripts?",
+    answer: "Upload FAQs, pricing sheets, or playbooks—Saleslift uses them live.",
   },
   {
     question: "What languages are supported?",
@@ -53,7 +53,7 @@ export default function FAQ() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">FAQ</h2>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto">Frequently asked questions about Rixie</p>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto">Frequently asked questions about Saleslift</p>
         </motion.div>
 
         <div className="space-y-4">

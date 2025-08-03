@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-2xl font-bold mb-4">Rixie</h3>
+            <h3 className="text-2xl font-bold mb-4">Saleslift</h3>
             <p className="text-gray-400 leading-relaxed">AI that leads your meetings—not just logs them.</p>
           </div>
 
@@ -90,7 +90,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-[#002B4C] mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">© 2024 Rixie. All rights reserved.</p>
+          <p className="text-gray-400 text-sm">© 2024 Saleslift. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
               Privacy

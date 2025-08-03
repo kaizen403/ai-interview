@@ -111,7 +111,7 @@ export default function KeyBenefits() {
           transition={{ duration: 1, delay: 0.3 }}
           className="text-center text-base font-light max-w-xl mx-auto mb-6"
         >
-          Rixie streamlines every sales call with elegant, AI-powered automation.
+          Saleslift streamlines every sales call with elegant, AI-powered automation.
         </motion.p>
 
         {/* bento box grid layout */}

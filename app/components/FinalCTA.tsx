@@ -39,7 +39,7 @@ export default function FinalCTA() {
           className="max-w-4xl mx-auto"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Ready to Let Rixie Run Your Next Call?
+            Ready to Let Saleslift Run Your Next Call?
           </h2>
           <p className="text-xl md:text-2xl text-blue-100 mb-12 leading-relaxed">
             Start your 14-day Pro trial—no credit card, no strings.

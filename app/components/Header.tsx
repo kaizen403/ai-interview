@@ -243,7 +243,7 @@ export const NavbarLogo = () => {
         width={30}
         height={30}
       />
-      <span className="font-medium text-white">Startup</span>
+      <span className="font-medium text-white">SalesLift</span>
     </a>
   );
 };
@@ -308,7 +308,7 @@ export default function Header() {
 
   return (
     <Navbar>
-      {/* Desktop Navigation */}
+          {/* Desktop Navigation */}
       <NavBody>
         <NavbarLogo />
         <NavItems items={navItems} />

@@ -54,7 +54,7 @@ const features = [
 ]
 
 /* --------------------------------------------------------------------------- */
-/* Tiny frosted-glass Google-Meet mock-up (only Jamie + Rixie AI)              */
+/* Tiny frosted-glass Google-Meet mock-up (only Jamie + Saleslift AI)              */
 /* --------------------------------------------------------------------------- */
 function GlassGoogleMeet() {
   return (
@@ -72,9 +72,9 @@ function GlassGoogleMeet() {
           Jamie
         </div>
 
-        {/* You / Rixie AI */}
+        {/* You / Saleslift AI */}
         <div className="flex items-center justify-center bg-indigo-400/20 backdrop-blur-sm rounded-lg text-white font-semibold text-sm">
-          Rixie AI
+          Saleslift AI
         </div>
       </div>
 
