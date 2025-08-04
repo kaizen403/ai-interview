@@ -1,117 +1,107 @@
+import { Instagram, Linkedin } from "lucide-react"
+
 export default function Footer() {
   return (
-    <footer className="relative bg-[#00172B] text-white py-12">
-      <div className="absolute inset-0 bg-gradient-to-t from-[#00172B] via-[#00172B]/95 to-transparent pointer-events-none"></div>
-      <div className="relative z-10">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="relative bg-[#00172B]/80 text-white py-12">
+      {/* Multiple Wave SVG designs */}
+      <div className="absolute inset-0 overflow-hidden">
+        <svg className="absolute bottom-0 w-full h-20 opacity-25" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,0 C300,40 600,80 900,60 C1100,50 1200,0 1200,0 L1200,120 L0,120 Z" fill="#3B82F6" />
+        </svg>
+        <svg className="absolute bottom-0 w-full h-16 opacity-20" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,20 C400,0 800,40 1200,20 L1200,120 L0,120 Z" fill="#60A5FA" />
+        </svg>
+        <svg className="absolute bottom-0 w-full h-12 opacity-15" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,40 C200,20 400,60 600,40 C800,20 1000,60 1200,40 L1200,120 L0,120 Z" fill="#93C5FD" />
+        </svg>
+        <svg className="absolute bottom-0 w-full h-8 opacity-10" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0,60 C300,40 600,80 900,60 C1100,50 1200,60 1200,60 L1200,120 L0,120 Z" fill="#DBEAFE" />
+        </svg>
+      </div>
+      
+      <div className="relative z-10 container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          {/* Logo and tagline */}
           <div>
-            <div className="flex items-center space-x-2 mb-4">
+            <div className="flex items-center space-x-3 mb-4">
               <img
                 src="/logo.svg"
                 alt="SalesLift"
-                width={38}
-                height={38}
+                width={36}
+                height={36}
               />
-              <h3 className="text-2xl font-bold">SalesLift</h3>
+              <h3 className="text-xl font-semibold">SalesLift</h3>
             </div>
-            <p className="text-gray-400 leading-relaxed">AI that leads your meetings—not just logs them.</p>
+            <p className="text-gray-400 text-sm">AI that leads your meetings—not just logs them.</p>
           </div>
 
+          {/* Product Links */}
           <div>
             <h4 className="font-semibold mb-4">Product</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <a href="#features" className="hover:text-white transition-colors">
-                  Features
-                </a>
-              </li>
-              <li>
-                <a href="#how-it-works" className="hover:text-white transition-colors">
-                  How It Works
-                </a>
-              </li>
-              <li>
-                <a href="#comparison" className="hover:text-white transition-colors">
-                  Comparison
-                </a>
-              </li>
-              <li>
-                <a href="#pricing" className="hover:text-white transition-colors">
-                  Pricing
-                </a>
-              </li>
+            <ul className="space-y-2 text-gray-400 text-sm">
+              <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
+              <li><a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a></li>
+              <li><a href="#pricing" className="hover:text-white transition-colors">Pricing</a></li>
+              <li><a href="#comparison" className="hover:text-white transition-colors">Comparison</a></li>
             </ul>
           </div>
 
+          {/* Resources */}
           <div>
             <h4 className="font-semibold mb-4">Resources</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <a href="#faq" className="hover:text-white transition-colors">
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Documentation
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  API
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Status
-                </a>
-              </li>
+            <ul className="space-y-2 text-gray-400 text-sm">
+              <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Documentation</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">API</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Status</a></li>
             </ul>
           </div>
 
+          {/* Company */}
           <div>
             <h4 className="font-semibold mb-4">Company</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Privacy
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Terms
-                </a>
-              </li>
+            <ul className="space-y-2 text-gray-400 text-sm">
+              <li><a href="#" className="hover:text-white transition-colors">About</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Privacy</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">Terms</a></li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-[#002B4C] mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        {/* Bottom section */}
+        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-400 text-sm">© 2024 Saleslift. All rights reserved.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-              Privacy
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-              Terms
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">
-              Cookies
-            </a>
+          
+          <div className="flex items-center space-x-6">
+            {/* Social links */}
+            <div className="flex space-x-3">
+              <a 
+                href="https://www.instagram.com/rishivhavle" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg"
+              >
+                <Instagram size={18} />
+              </a>
+              <a 
+                href="https://www.linkedin.com/in/rishi-vhavle-35a166296/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg"
+              >
+                <Linkedin size={18} />
+              </a>
+            </div>
+            
+            {/* Legal links */}
+            <div className="flex space-x-4 text-sm">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Privacy</a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Terms</a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Cookies</a>
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </footer>
   )

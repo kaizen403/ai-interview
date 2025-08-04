@@ -8,11 +8,11 @@ import { ChevronDown } from "lucide-react"
 const faqs = [
   {
     question: "Will attendees see Saleslift?",
-    answer: "No. Saleslift is invisible—no extra meeting tile, no screen-share artifact.",
+    answer: "Yes. Saleslift will appear as a real person in the meeting.",
   },
   {
     question: "Which platforms are supported?",
-    answer: "Any—Zoom, Google Meet, Teams, Webex, Slack, etc.",
+    answer: "Google Meet currently. Zoom and Teams are in development.",
   },
   {
     question: "Is data secure?",
