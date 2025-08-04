@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { Button } from "@/components/ui/button"
+import { HoverBorderGradient } from "@/components/ui/hover-border-gradient"
 
 type Plan = { name: string; features: string[] }
 
@@ -74,9 +75,12 @@ export default function Pricing() {
               className="p-8 rounded-2xl border-2 border-white/20 bg-white/5 backdrop-blur-lg shadow-lg flex flex-col items-center"
             >
               <h3 className="text-2xl font-bold text-white mb-6">{plan.name}</h3>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white w-full max-w-xs">
+              <HoverBorderGradient
+                containerClassName="rounded-full w-full max-w-xs"
+                className="bg-[#00172B]/80 backdrop-blur-xl border border-white/30 text-white font-semibold px-4 py-2 text-sm w-full text-center hover:bg-[#00172B]/90"
+              >
                 Contact&nbsp;Us
-              </Button>
+              </HoverBorderGradient>
 
               {/* features */}
               <ul className="space-y-2 mt-6 text-sm text-white/80 text-left w-full max-w-xs">

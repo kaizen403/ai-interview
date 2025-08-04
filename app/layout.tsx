@@ -11,18 +11,31 @@ export const metadata: Metadata = {
     "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
   keywords: "AI sales rep, meeting assistant, autonomous host, sales automation, voice AI",
   authors: [{ name: "Saleslift Team" }],
+  icons: {
+    icon: "/metalogo.png",
+    apple: "/metalogo.png",
+  },
   openGraph: {
     title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
     description:
       "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/metalogo.png",
+        width: 1200,
+        height: 630,
+        alt: "Saleslift Logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
     description:
       "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
+    images: ["/metalogo.png"],
   },
   generator: "v0.dev",
 }

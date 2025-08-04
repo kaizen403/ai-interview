@@ -6,7 +6,15 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-2xl font-bold mb-4">Saleslift</h3>
+            <div className="flex items-center space-x-2 mb-4">
+              <img
+                src="/logo.svg"
+                alt="SalesLift"
+                width={38}
+                height={38}
+              />
+              <h3 className="text-2xl font-bold">SalesLift</h3>
+            </div>
             <p className="text-gray-400 leading-relaxed">AI that leads your meetings—not just logs them.</p>
           </div>
 

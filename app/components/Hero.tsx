@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
+import { HoverBorderGradient } from "@/components/ui/hover-border-gradient"
 
 function FloatingPaths({ position }: { position: number }) {
   const paths = Array.from({ length: 36 }, (_, i) => ({
@@ -111,20 +112,18 @@ export default function Hero() {
             transition={{ delay: 1.2, duration: 0.6, ease: "easeOut" }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button
-              size="lg"
-              className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            <HoverBorderGradient
+              containerClassName="rounded-lg"
+              className="bg-[#00172B] border border-white/40 text-white px-6 py-3 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#00172B]/90 rounded-lg"
               onClick={openCalendly}
             >
               Book Demo
-            </Button>
-            <Button
-              variant="ghost"
-              size="lg"
-              className="text-gray-700 hover:text-gray-900 px-8 py-4 text-lg font-semibold rounded-xl hover:bg-white/50 transition-all duration-300"
+            </HoverBorderGradient>
+            <button
+              className="bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 px-6 py-3 text-base font-semibold rounded-full hover:bg-white/20 transition-all duration-300"
             >
               See How It Works
-            </Button>
+            </button>
           </motion.div>
         </motion.div>
       </div>

@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 
 import React, { useRef, useState } from "react";
+import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 
 
 interface NavbarProps {
@@ -238,10 +239,10 @@ export const NavbarLogo = () => {
       className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-white"
     >
       <img
-        src="https://assets.aceternity.com/logo-dark.png"
-        alt="logo"
-        width={30}
-        height={30}
+        src="/logo.svg"
+        alt="SalesLift"
+        width={36}
+        height={36}
       />
       <span className="font-medium text-white">SalesLift</span>
     </a>
@@ -312,9 +313,12 @@ export default function Header() {
       <NavBody>
         <NavbarLogo />
         <NavItems items={navItems} />
-        <NavbarButton href="#" variant="dark" onClick={openCalendly}>
+        <button
+          className="bg-white/20 backdrop-blur-sm text-white font-semibold px-4 py-2 text-sm rounded-full hover:bg-white/30 transition-colors duration-200"
+          onClick={openCalendly}
+        >
           Book Demo
-        </NavbarButton>
+        </button>
       </NavBody>
 
       {/* Mobile Navigation */}
@@ -337,9 +341,12 @@ export default function Header() {
               {item.name}
             </a>
           ))}
-          <NavbarButton variant="dark" href="#" className="mt-4 w-full text-center" onClick={openCalendly}>
+          <button
+            className="bg-white/20 backdrop-blur-sm text-white font-semibold px-4 py-2 text-sm w-full text-center rounded-full hover:bg-white/30 transition-colors duration-200 mt-4"
+            onClick={openCalendly}
+          >
             Book Demo
-          </NavbarButton>
+          </button>
         </MobileNavMenu>
       </MobileNav>
     </Navbar>

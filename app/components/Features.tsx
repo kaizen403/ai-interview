@@ -153,7 +153,13 @@ export default function Features() {
                 </p>
 
                 {/* Meet mock-up only in the big card */}
-                {f.large && <GlassGoogleMeet />}
+                {f.large && (
+                  <img
+                    src="/ill2.png"
+                    alt="AI Sales Illustration"
+                    className="mt-auto w-full object-contain"
+                  />
+                )}
               </div>
             </motion.div>
           ))}
