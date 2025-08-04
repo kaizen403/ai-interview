@@ -167,7 +167,7 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
         damping: 50,
       }}
       className={cn(
-        "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-[#00172B]/40 backdrop-blur-xl border border-white/20 px-0 py-2 lg:hidden",
+        "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-[#00172B]/40 backdrop-blur-xl border border-white/20 px-0 py-2 lg:hidden rounded-lg",
         visible && "bg-[#00172B]/70 backdrop-blur-2xl",
         className,
       )}
@@ -244,7 +244,7 @@ export const NavbarLogo = () => {
         width={36}
         height={36}
       />
-      <span className="font-medium text-white">SalesLift</span>
+      <span className="font-medium text-white text-lg">SalesLift</span>
     </a>
   );
 };

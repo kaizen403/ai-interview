@@ -6,6 +6,7 @@ import "./globals.css"
 const lexend = Lexend({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://saleslift.ai'),
   title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
   description:
     "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",

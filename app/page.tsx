@@ -14,9 +14,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <HowItWorks />
         <Features />
         <KeyBenefits />
-        <HowItWorks />
         <Comparison />
         <Pricing />
         <FAQ />

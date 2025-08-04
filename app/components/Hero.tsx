@@ -73,6 +73,17 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="max-w-5xl mx-auto"
         >
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
+            className="mb-6"
+          >
+            <span className="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white px-4 py-2 rounded-full text-xs font-light shadow-lg">
+              The 1st AI that runs sales calls end-to-end
+            </span>
+          </motion.div>
+
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-8 tracking-tight">
             {words.map((word, wordIndex) => (
               <span key={wordIndex} className="inline-block mr-3 last:mr-0">
