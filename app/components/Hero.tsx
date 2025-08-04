@@ -27,7 +27,7 @@ function FloatingPaths({ position }: { position: number }) {
             key={path.id}
             d={path.d}
             stroke="currentColor"
-            strokeWidth={path.width}
+            strokeWidth={typeof window !== 'undefined' && window.innerWidth < 768 ? path.width * 1.5 : path.width}
             strokeOpacity={0.05 + path.id * 0.015}
             initial={{ pathLength: 0.3, opacity: 0.6 }}
             animate={{
@@ -121,17 +121,16 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.6, ease: "easeOut" }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-row gap-3 justify-center items-center"
           >
-            <HoverBorderGradient
-              containerClassName="rounded-lg"
-              className="bg-[#00172B] border border-white/40 text-white px-6 py-3 text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#00172B]/90 rounded-lg"
+            <button
+              className="bg-[#00172B] border border-white/40 text-white px-4 py-3 text-sm font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#00172B]/90 rounded-lg flex-1 max-w-[200px]"
               onClick={openCalendly}
             >
               Book Demo
-            </HoverBorderGradient>
+            </button>
             <button
-              className="bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 px-6 py-3 text-base font-semibold rounded-full hover:bg-white/20 transition-all duration-300"
+              className="bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 px-4 py-3 text-sm font-semibold rounded-lg hover:bg-white/20 transition-all duration-300 flex-1 max-w-[200px]"
             >
               See How It Works
             </button>
