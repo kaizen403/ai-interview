@@ -10,8 +10,15 @@ export const metadata: Metadata = {
   title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
   description:
     "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
-  keywords: "AI sales rep, meeting assistant, autonomous host, sales automation, voice AI",
+  keywords: "AI sales rep, meeting assistant, autonomous host, sales automation, voice AI, AI sales calls, sales call automation, Google Meet AI, voice AI assistant for sales, AI that runs sales calls",
   authors: [{ name: "Saleslift Team" }],
+  robots: {
+    index: true,
+    follow: true
+  },
+  alternates: {
+    canonical: "/"
+  },
   icons: {
     icon: "/metalogo.png",
     apple: "/metalogo.png",
@@ -51,6 +58,22 @@ export default function RootLayout({
       <head>
         <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
         <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Saleslift",
+              "url": "https://saleslift.ai",
+              "logo": "https://saleslift.ai/metalogo.png",
+              "sameAs": [
+                "https://www.linkedin.com/company/salesliftai",
+                "https://www.instagram.com/salesliftai"
+              ]
+            })
+          }}
+        />
       </head>
       <body className={lexend.className}>{children}</body>
     </html>

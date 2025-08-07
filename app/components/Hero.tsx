@@ -148,7 +148,7 @@ export default function Hero() {
             className="mb-6"
           >
             <span className="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 px-4 py-2 rounded-full text-xs font-light shadow-lg">
-              The 1st AI that runs sales calls end-to-end
+              The <span className="text-yellow-400 font-medium">1st</span> AI that runs sales calls end-to-end
             </span>
           </motion.div>
 
