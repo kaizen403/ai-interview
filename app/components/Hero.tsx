@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient"
 import { useState } from "react"
-import { X, ArrowRight, Lock } from "lucide-react"
+import { X, ArrowRight, Lock, Mail } from "lucide-react"
 
 function FloatingPaths({ position }: { position: number }) {
   const paths = Array.from({ length: 36 }, (_, i) => ({
@@ -145,11 +145,36 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
-            className="mb-6"
+            className="mb-6 inline-block"
           >
-            <span className="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 px-4 py-2 rounded-full text-xs font-light shadow-lg">
-              The <span className="text-yellow-400 font-medium">1st</span> AI that runs sales calls end-to-end
-            </span>
+            <motion.span
+              initial={{ clipPath: "inset(0 50% 0 50% round 999px)" }}
+              animate={{ clipPath: "inset(0 0% 0 0% round 999px)" }}
+              transition={{ delay: 0.35, duration: 0.7, ease: "easeOut" }}
+              className="inline-block bg-white/10 backdrop-blur-sm border border-yellow-400/40 text-white/90 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-light relative overflow-hidden"
+            >
+              {/* animated wave theme inside pill */}
+              <svg viewBox="0 0 420 60" className="pointer-events-none absolute inset-0 opacity-40">
+                <defs>
+                  <linearGradient id="tagWave1" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stopColor="rgba(59,130,246,0.55)" />
+                    <stop offset="100%" stopColor="rgba(147,197,253,0.35)" />
+                  </linearGradient>
+                  <linearGradient id="tagWave2" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stopColor="rgba(59,130,246,0.35)" />
+                    <stop offset="100%" stopColor="rgba(147,197,253,0.22)" />
+                  </linearGradient>
+                  <clipPath id="pillClip"><rect x="0" y="0" rx="999" ry="999" width="100%" height="100%"/></clipPath>
+                </defs>
+                <g clipPath="url(#pillClip)">
+                  <motion.path d="M0,32 C30,20 60,44 90,32 C120,20 150,44 180,32 C210,20 240,44 270,32 C300,20 330,44 360,32 C390,20 420,44 450,32 L450,60 L0,60 Z" fill="url(#tagWave1)" initial={{ x: 0 }} animate={{ x: [-40, 0, -40] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} />
+                  <motion.path d="M0,40 C30,28 60,52 90,40 C120,28 150,52 180,40 C210,28 240,52 270,40 C300,28 330,52 360,40 C390,28 420,52 450,40 L450,60 L0,60 Z" fill="url(#tagWave2)" initial={{ x: 0 }} animate={{ x: [0, 40, 0] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }} />
+                </g>
+              </svg>
+              <span className="relative z-10">
+                The <span className="text-yellow-400 font-medium">1st</span> AI that runs sales calls end-to-end
+              </span>
+            </motion.span>
           </motion.div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-8 tracking-tight">
@@ -166,7 +191,7 @@ export default function Hero() {
                       stiffness: 150,
                       damping: 25,
                     }}
-                    className="inline-block text-black"
+                    className="inline-block text-white"
                   >
                     {letter}
                   </motion.span>
@@ -179,10 +204,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
-            className="text-lg md:text-xl text-gray-900 mb-12 max-w-4xl mx-auto font-light tracking-tight leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-gray-900 mb-12 max-w-4xl mx-auto font-light tracking-tight leading-relaxed"
           >
             Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and
-            books next steps—all in real time.
+            books next steps, all in real time.
           </motion.p>
 
           <motion.div
@@ -309,6 +334,16 @@ export default function Hero() {
                       <div className="w-16 h-16 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                         <Lock className="w-8 h-8 text-white/80" />
                       </div>
+                      <p className="text-sm text-white/70 mb-4 px-2">
+                        Access code needed due to high demand and limited availability. 
+                        <a
+                          href="mailto:rishi@saleslift.in"
+                          className="inline-flex items-center gap-1 text-blue-300 hover:text-blue-200 transition-colors ml-1"
+                        >
+                          <Mail size={14} />
+                          dm rishi@saleslift.in for one
+                        </a>
+                      </p>
                     </div>
 
                     <div>

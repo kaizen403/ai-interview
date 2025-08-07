@@ -1,8 +1,8 @@
-import { Instagram, Linkedin } from "lucide-react"
+import { Instagram, Linkedin, Mail } from "lucide-react"
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#00172B]/80 text-white py-12">
+    <footer className="relative bg-[#00172B]/80 text-white py-8 md:py-12">
       {/* Multiple Wave SVG designs */}
       <div className="absolute inset-0 overflow-hidden">
         <svg className="absolute bottom-0 w-full h-20 opacity-25" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -20,7 +20,7 @@ export default function Footer() {
       </div>
       
       <div className="relative z-10 container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div className="hidden md:grid grid-cols-4 gap-8 mb-8">
           {/* Logo and tagline */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
@@ -32,7 +32,7 @@ export default function Footer() {
               />
               <h3 className="text-xl font-semibold">SalesLift</h3>
             </div>
-            <p className="text-gray-400 text-sm">AI that leads your meetings—not just logs them.</p>
+            <p className="text-gray-400 text-sm">AI that leads your meetings, not just logs them.</p>
           </div>
 
           {/* Product Links */}
@@ -69,37 +69,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom section */}
-        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-400 text-sm">© 2024 Saleslift. All rights reserved.</p>
-          
-          <div className="flex items-center space-x-6">
-            {/* Social links */}
-            <div className="flex space-x-3">
-              <a 
-                href="https://www.instagram.com/rishivhavle" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg"
-              >
-                <Instagram size={18} />
-              </a>
-              <a 
-                href="https://www.linkedin.com/in/rishi-vhavle-35a166296/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg"
-              >
-                <Linkedin size={18} />
-              </a>
-            </div>
-            
-            {/* Legal links */}
-            <div className="flex space-x-4 text-sm">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Terms</a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">Cookies</a>
-            </div>
+        {/* Bottom compact section */}
+        <div className="border-t border-white/10 pt-4 md:pt-6 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2">
+            <img src="/logo.svg" alt="SalesLift" width={20} height={20} />
+            <p className="text-gray-400 text-xs md:text-sm">© 2024 Saleslift</p>
+          </div>
+          <div className="flex items-center space-x-3">
+            <a href="mailto:rishi@saleslift.in" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Mail size={16} /></a>
+            <a href="https://www.instagram.com/rishivhavle" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Instagram size={16} /></a>
+            <a href="https://www.linkedin.com/in/rishi-vhavle-35a166296/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-1.5 hover:bg-white/10 rounded-lg"><Linkedin size={16} /></a>
           </div>
         </div>
       </div>

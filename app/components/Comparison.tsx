@@ -27,16 +27,22 @@ const comparisonData = [
     cluely: { status: "x", text: "5 daily on Free" },
   },
 
+  {
+    feature: "Human effort",
+    Saleslift: { status: "check", text: "No" },
+    cluely: { status: "x", text: "Yes" },
+  },
+
 ]
 
 const StatusIcon = ({ status }: { status: string }) => {
   switch (status) {
     case "check":
-      return <Check className="h-5 w-5 text-green-600" />
+      return <Check className="h-3.5 w-3.5 text-green-400" />
     case "x":
-      return <X className="h-5 w-5 text-red-600" />
+      return <X className="h-3.5 w-3.5 text-red-400" />
     case "warning":
-      return <AlertTriangle className="h-5 w-5 text-yellow-600" />
+      return <AlertTriangle className="h-3.5 w-3.5 text-yellow-400" />
     default:
       return null
   }
@@ -49,7 +55,7 @@ export default function Comparison() {
   return (
     <section id="comparison" className="ocean-bg py-16 md:py-24 relative overflow-hidden" ref={ref}>
       {/* Different shade overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#003E73]/40 via-[#002B4C]/25 to-[#00172B]/10"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-[#003E73]/50 via-[#002B4C]/35 to-[#00172B]/20"></div>
       <div className="container mx-auto px-4 max-w-4xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -63,13 +69,20 @@ export default function Comparison() {
           </p>
         </motion.div>
 
-        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg overflow-hidden">
-          <div className="grid grid-cols-3 bg-white/20 backdrop-blur-sm p-4 font-semibold text-white">
+        <div className="relative bg-white/5 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden">
+          {/* subtle radial glow */}
+          <div className="pointer-events-none absolute -inset-1 rounded-[1.25rem] opacity-40" style={{
+            background: "radial-gradient(120% 80% at 50% 0%, rgba(59,130,246,0.10) 0%, rgba(59,130,246,0.04) 35%, transparent 60%)"
+          }} />
+
+          <div className="relative grid grid-cols-3 md:grid-cols-5 bg-gradient-to-r from-white/10 via-white/5 to-transparent backdrop-blur-sm p-3 md:p-4 font-semibold text-white border-b border-white/15">
             <div></div>
-            <div className="text-center">
-              <span className="text-blue-300 font-bold">Saleslift</span>
+            <div className="md:col-span-2 text-center text-sm md:text-base">
+              <span className="inline-flex items-center justify-center gap-2 px-3 py-1 text-blue-200">Saleslift</span>
             </div>
-            <div className="text-center">Cluely</div>
+            <div className="md:col-span-2 text-center text-sm md:text-base">
+              <span className="inline-flex items-center justify-center gap-2 px-3 py-1 text-white/80">Cluely</span>
+            </div>
           </div>
 
           {comparisonData.map((row, index) => (
@@ -82,29 +95,30 @@ export default function Comparison() {
                 ease: "easeOut",
                 delay: index * 0.1,
               }}
-              className="grid grid-cols-3 p-4 border-b border-white/20 last:border-b-0 hover:bg-white/10 transition-colors duration-200"
+              className="grid grid-cols-3 md:grid-cols-5 p-3 md:p-4 gap-2 border-b border-white/15 last:border-b-0 hover:bg-white/5 even:bg-white/5 transition-colors duration-200"
             >
-              <div className="font-medium text-white">{row.feature}</div>
-              <div className="flex items-center justify-center gap-2">
+              <div className="font-medium text-white flex items-center text-sm md:text-base">{row.feature}</div>
+              <div className="hidden md:flex items-center justify-center">
                 <StatusIcon status={row.Saleslift.status} />
-                <span className="text-sm text-white/80">{row.Saleslift.text}</span>
               </div>
-              <div className="flex items-center justify-center gap-2">
+              <div className="flex items-center">
+                <span className="text-xs md:text-sm text-white/90 whitespace-pre-wrap">
+                  {row.Saleslift.text}
+                </span>
+              </div>
+              <div className="hidden md:flex items-center justify-center">
                 <StatusIcon status={row.cluely.status} />
-                <span className="text-sm text-white/80">{row.cluely.text}</span>
+              </div>
+              <div className="flex items-center">
+                <span className="text-xs md:text-sm text-white/80 whitespace-pre-wrap">
+                  {row.cluely.text}
+                </span>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.8 }}
-          className="text-sm text-white/60 mt-4 text-center"
-        >
-          *"Unlimited" within fair-use policy on Pro & Team tiers.
-        </motion.p>
+
       </div>
     </section>
   )

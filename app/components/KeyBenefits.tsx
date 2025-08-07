@@ -51,7 +51,7 @@ export default function KeyBenefits() {
     <section
       id="key-benefits"
       ref={ref}
-      className="ocean-bg py-16 md:py-24 relative overflow-hidden"
+      className="ocean-bg py-10 md:py-14 relative overflow-hidden"
     >
       {/* Overlay shade */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#00172B]/15 via-[#002B4C]/35 to-[#003E73]/60" />
@@ -62,7 +62,7 @@ export default function KeyBenefits() {
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-center text-3xl md:text-4xl font-light mb-16"
+          className="text-center text-2xl md:text-3xl font-light mb-8 md:mb-10"
         >
           Key Benefits
         </motion.h2>
@@ -78,7 +78,7 @@ export default function KeyBenefits() {
               repeat: Infinity,
               ease: "linear",
             }}
-            className="flex gap-6"
+            className="flex gap-4"
           >
             {/* Duplicate items for seamless loop */}
             {[...benefits, ...benefits].map((b, idx) => (
@@ -87,17 +87,17 @@ export default function KeyBenefits() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={inView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.3, delay: (idx % benefits.length) * 0.1, ease: "easeOut" }}
-                className="flex-shrink-0 w-72 p-5 bg-white/8 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl hover:bg-white/12 hover:border-white/30 transition-all duration-300"
+                className="flex-shrink-0 w-60 p-4 bg-white/8 backdrop-blur-xl border border-white/20 rounded-2xl shadow-xl hover:bg-white/12 hover:border-white/30 transition-all duration-300"
               >
                 <div className="mb-4">
-                  <div className="w-12 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl flex items-center justify-center">
-                    <b.icon className="w-6 h-6 text-white/80" />
+                  <div className="w-10 h-10 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg flex items-center justify-center">
+                    <b.icon className="w-5 h-5 text-white/80" />
                   </div>
                 </div>
-                <h3 className="text-lg font-medium mb-3 leading-tight text-white/90">
+                <h3 className="text-base font-medium mb-2 leading-tight text-white/90">
                   {b.title}
                 </h3>
-                <p className="text-sm opacity-70 leading-relaxed text-white/70">
+                <p className="text-xs opacity-70 leading-relaxed text-white/70">
                   {b.description}
                 </p>
               </motion.div>
@@ -112,11 +112,11 @@ export default function KeyBenefits() {
               x: [0, -50 * benefits.length],
             }}
             transition={{
-              duration: 8,
+              duration: 7,
               repeat: Infinity,
               ease: "linear",
             }}
-            className="flex gap-4"
+            className="flex gap-3"
           >
             {/* Duplicate items for seamless loop */}
             {[...benefits, ...benefits].map((b, idx) => (
@@ -125,23 +125,27 @@ export default function KeyBenefits() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={inView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.3, delay: (idx % benefits.length) * 0.1, ease: "easeOut" }}
-                className="flex-shrink-0 w-64 p-4 bg-white/8 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg"
+                className="flex-shrink-0 w-56 p-3.5 bg-white/8 backdrop-blur-xl border border-white/20 rounded-xl shadow-lg"
               >
                 <div className="mb-3">
-                  <div className="w-8 h-8 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg flex items-center justify-center">
-                    <b.icon className="w-4 h-4 text-white/80" />
+                  <div className="w-7 h-7 bg-white/10 backdrop-blur-sm border border-white/20 rounded-md flex items-center justify-center">
+                    <b.icon className="w-3.5 h-3.5 text-white/80" />
                   </div>
                 </div>
-                <h3 className="text-sm font-medium mb-2 leading-tight text-white/90">
+                <h3 className="text-xs font-medium mb-1.5 leading-tight text-white/90">
                   {b.title}
                 </h3>
-                <p className="text-xs opacity-70 leading-relaxed text-white/70">
+                <p className="text-[11px] opacity-70 leading-relaxed text-white/70">
                   {b.description}
                 </p>
               </motion.div>
             ))}
           </motion.div>
         </div>
+      </div>
+      {/* section separator line - inset from edges */}
+      <div className="mt-6 md:mt-8 mb-0 px-4">
+        <div className="mx-auto h-px w-[88%] md:w-[80%] bg-white/25 rounded-full" />
       </div>
     </section>
   )

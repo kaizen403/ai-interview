@@ -7,7 +7,7 @@ const lexend = Lexend({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://saleslift.ai'),
-  title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
+  title: "Saleslift - AI that Leads Your Meetings, Not Just Logs Them",
   description:
     "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
   keywords: "AI sales rep, meeting assistant, autonomous host, sales automation, voice AI, AI sales calls, sales call automation, Google Meet AI, voice AI assistant for sales, AI that runs sales calls",
@@ -20,16 +20,23 @@ export const metadata: Metadata = {
     canonical: "/"
   },
   icons: {
-    icon: "/metalogo.png",
-    apple: "/metalogo.png",
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+    shortcut: "/logo.jpg",
   },
   openGraph: {
-    title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
+    title: "Saleslift - AI that Leads Your Meetings, Not Just Logs Them",
     description:
       "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
     type: "website",
     locale: "en_US",
     images: [
+      {
+        url: "/metadatalogo.png",
+        width: 1200,
+        height: 630,
+        alt: "Saleslift Share Image",
+      },
       {
         url: "/metalogo.png",
         width: 1200,
@@ -40,10 +47,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saleslift - AI that Leads Your Meetings—Not Just Logs Them",
+    title: "Saleslift - AI that Leads Your Meetings, Not Just Logs Them",
     description:
       "Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and books next steps—all in real time.",
-    images: ["/metalogo.png"],
+    images: ["/metadatalogo.png", "/metalogo.png"],
   },
   generator: "v0.dev",
 }

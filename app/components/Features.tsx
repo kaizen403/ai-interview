@@ -132,7 +132,40 @@ export default function Features() {
                 {/* Icon */}
                 <div className="mb-4">
                   <div className="w-9 h-9 rounded-lg bg-white/15 backdrop-blur-sm flex items-center justify-center">
-                    <f.icon className="h-5 w-5 text-white" />
+                    {f.title === "AI Sales Rep" ? (
+                      <div
+                        className="w-5 h-5 bg-[#3A92CC]"
+                        style={{
+                          WebkitMaskImage: "url(/logo.svg)",
+                          maskImage: "url(/logo.svg)",
+                          WebkitMaskSize: "contain",
+                          maskSize: "contain",
+                          WebkitMaskRepeat: "no-repeat",
+                          maskRepeat: "no-repeat",
+                          WebkitMaskPosition: "center",
+                          maskPosition: "center",
+                        }}
+                        aria-label="AI Sales Rep"
+                        role="img"
+                      />
+                    ) : f.title === "Human-Like Conversation" ? (
+                      <img
+                        src="/human.png"
+                        alt="Human-Like Conversation"
+                        className="h-5 w-5 object-contain"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = "/placeholder-user.jpg"
+                        }}
+                      />
+                    ) : f.title === "Smart Objection Handling" ? (
+                      <img src="/objection.svg" alt="Smart Objection Handling" className="h-5 w-5 object-contain" />
+                    ) : f.title === "Instant Deck & Doc Sharing" ? (
+                      <img src="/deck-doc.svg" alt="Instant Deck & Doc Sharing" className="h-5 w-5 object-contain" />
+                    ) : f.title === "Auto Notes + CRM Sync" ? (
+                      <img src="/notes-crm.svg" alt="Auto Notes + CRM Sync" className="h-5 w-5 object-contain" />
+                    ) : (
+                      <f.icon className="h-5 w-5 text-white" />
+                    )}
                   </div>
                 </div>
 

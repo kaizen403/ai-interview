@@ -3,59 +3,68 @@
 import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
-import { Button } from "@/components/ui/button"
+import { Mail, Send } from "lucide-react"
+import { Patrick_Hand } from "next/font/google"
+
+const emailHand = Patrick_Hand({ subsets: ["latin"], weight: "400" })
 
 export default function FinalCTA() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
-  return (
-    <section className="relative py-24 md:py-32 overflow-hidden" ref={ref}>
-      {/* Animated diagonal background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800">
-        <motion.div
-          className="absolute inset-0 opacity-20"
-          animate={{
-            backgroundPosition: ["0% 0%", "100% 100%"],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Number.POSITIVE_INFINITY,
-            repeatType: "reverse",
-            ease: "linear",
-          }}
-          style={{
-            backgroundImage: "linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%)",
-            backgroundSize: "200% 200%",
-          }}
-        />
-      </div>
+  const openCalendly = () => {
+    if (typeof window !== 'undefined' && (window as any).Calendly) {
+      (window as any).Calendly.initPopupWidget({
+        url: 'https://calendly.com/rishivhavle21/15-mins-demo',
+      })
+    }
+  }
 
-      <div className="relative z-10 container mx-auto px-4 text-center">
+  return (
+    <section className="relative py-20 md:py-28 overflow-hidden ocean-bg" ref={ref}>
+
+      <div className="relative z-10 container mx-auto px-4 text-center max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="max-w-4xl mx-auto"
+          className="relative mx-auto bg-white/8 backdrop-blur-xl border border-white/20 rounded-3xl p-8 md:p-12 shadow-2xl"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Ready to Let Saleslift Run Your Next Call?
-          </h2>
-          <p className="text-xl md:text-2xl text-blue-100 mb-12 leading-relaxed">
-            Start your 14-day Pro trial—no credit card, no strings.
-          </p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
-          >
-            <Button
-              size="lg"
-              className="bg-white text-blue-600 hover:bg-blue-50 px-12 py-6 text-xl font-bold rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-2 hover:scale-105"
+          {isInView && (
+            <motion.div
+              initial={{ x: 8, y: -12, rotate: -8, opacity: 0.95, scale: 0.9 }}
+              animate={{
+                x: ["8px", "8px", "50%", "120%"],
+                y: ["-12px", "-12px", "-12px", "-160px"],
+                rotate: [-8, -8, -4, 14],
+                opacity: [0.95, 0.95, 1, 0],
+                scale: [0.9, 0.9, 1, 1.08],
+              }}
+              transition={{ duration: 4.5, ease: "easeInOut", delay: 0.4, times: [0, 0.2, 0.8, 1] }}
+              className="absolute -top-3 left-0 pointer-events-none"
+              aria-hidden
             >
-              Get Started in 60 Seconds
-            </Button>
-          </motion.div>
+              <Send className="w-5 h-5 text-blue-200 drop-shadow-[0_0_6px_rgba(59,130,246,0.6)]" />
+            </motion.div>
+          )}
+          <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight mb-6">
+            Want your meetings on Autopilot?
+          </h2>
+          <p className="text-white/80 mb-8 md:mb-10 max-w-3xl mx-auto">
+            Saleslift runs the call, captures notes, drafts follow-ups, and updates your CRM, hands off.
+          </p>
+          <div className="flex items-center justify-center">
+            <button
+              onClick={openCalendly}
+              className="bg-[#00172B] border border-white/40 text-white px-5 py-3 md:px-6 md:py-3.5 text-sm md:text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-[#00172B]/90 rounded-lg"
+            >
+              Book Demo
+            </button>
+          </div>
+          <div className="mt-6 md:mt-8 flex items-center justify-center gap-2 text-white/85">
+            <Mail className="w-4 h-4" />
+            <a href="mailto:rishi@saleslift.in" className={`${emailHand.className} hover:underline`}>rishi@saleslift.in</a>
+          </div>
         </motion.div>
       </div>
     </section>
