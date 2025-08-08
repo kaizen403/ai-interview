@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef, useState, useMemo, useEffect } from "react"
-import { FileText, Mic, MessageSquare, ListChecks, Star, Send, Inbox, Bot, User, Sparkles } from "lucide-react"
+import { FileText, Mic, MessageSquare, ListChecks, Star, Send, Inbox, Bot, User, Sparkles, ChevronLeft, ChevronRight } from "lucide-react"
 import { Patrick_Hand } from "next/font/google"
 
 const notesHand = Patrick_Hand({ subsets: ["latin"], weight: "400" })
@@ -139,10 +139,30 @@ export default function MeetingsAutopilot() {
       body: "Query your meeting like a knowledge base. Get instant answers.",
     },
   ]
+  // Duplicated items enable seamless infinite scroll on mobile
+  const loopItems = useMemo(() => [...items, ...items, ...items], [items])
+
+  // Swipe hint on mobile that fades after a moment or on any scroll
+  const [showSwipeHint, setShowSwipeHint] = useState(true)
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (window.innerWidth >= 768) return
+    const id = window.setTimeout(() => setShowSwipeHint(false), 3000)
+    return () => window.clearTimeout(id)
+  }, [])
 
   useEffect(() => {
     const el = mobileRef.current
     if (!el) return
+    // Center to middle copy for infinite effect
+    const centerToMiddle = () => {
+      const oneSegment = el.scrollWidth / 3
+      if (oneSegment > 0 && Math.abs(el.scrollLeft - oneSegment) > 2) {
+        el.scrollLeft = oneSegment
+      }
+    }
+    const raf = requestAnimationFrame(centerToMiddle)
+
     // Map vertical scroll to horizontal scroll on mobile only
     const onWheel = (e: WheelEvent) => {
       if (window.innerWidth >= 768) return
@@ -173,13 +193,28 @@ export default function MeetingsAutopilot() {
         startY = y
       }
     }
+    // Recenter at edges to create the infinite loop
+    const onScroll = () => {
+      setShowSwipeHint(false)
+      const oneSegment = el.scrollWidth / 3
+      if (oneSegment <= 0) return
+      if (el.scrollLeft <= 1) {
+        el.scrollLeft = el.scrollLeft + oneSegment
+      } else if (el.scrollLeft >= oneSegment * 2 - 1) {
+        el.scrollLeft = el.scrollLeft - oneSegment
+      }
+    }
+
     el.addEventListener('wheel', onWheel, { passive: false })
     el.addEventListener('touchstart', onTouchStart, { passive: true })
     el.addEventListener('touchmove', onTouchMove, { passive: false })
+    el.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       el.removeEventListener('wheel', onWheel)
       el.removeEventListener('touchstart', onTouchStart)
       el.removeEventListener('touchmove', onTouchMove)
+      el.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
     }
   }, [inView])
 
@@ -207,11 +242,33 @@ export default function MeetingsAutopilot() {
           <p className="text-lg text-white/70">Meetings on Autopilot</p>
         </motion.div>
 
-        {/* Mobile: Horizontal snap carousel; Desktop: 2x2 grid */}
+        {/* Mobile: Infinite horizontal scroll carousel; Desktop: 2x2 grid */}
         <div className="block md:hidden relative -mx-4 px-4">
+          {showSwipeHint && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.4 }}
+              className="pointer-events-none absolute top-2 right-6 z-10"
+              aria-hidden
+            >
+              <div className="flex items-center gap-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md px-2 py-1 text-[10px] text-white/80 shadow-md">
+                <ChevronLeft className="w-3 h-3" />
+                <motion.span
+                  initial={{ x: 0 }}
+                  animate={{ x: [0, 6, 0] }}
+                  transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  Swipe
+                </motion.span>
+                <ChevronRight className="w-3 h-3" />
+              </div>
+            </motion.div>
+          )}
           <div ref={mobileRef} className="flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth no-scrollbar gap-4">
-              {items.map((it, idx) => (
-              <div key={`m-${it.title}`} className="snap-start shrink-0 w-full">
+              {loopItems.map((it, idx) => (
+              <div key={`m-${it.title}-${idx}`} className="snap-start shrink-0 w-full">
                 <div className={`relative p-5 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/20 shadow-xl overflow-hidden h-[78vh] flex flex-col`}>
                   <div className="mb-4">
                     <div className={`${it.title === 'AI Transcription' ? 'w-10 h-10' : 'w-12 h-12'} bg-black/60 backdrop-blur-sm border border-white/20 rounded-xl flex items-center justify-center`}>
