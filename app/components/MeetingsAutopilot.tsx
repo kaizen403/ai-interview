@@ -3,10 +3,8 @@
 import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef, useState, useMemo, useEffect } from "react"
-import { FileText, Mic, MessageSquare, ListChecks, Star, Send, Inbox, Bot, User, Sparkles, ChevronLeft, ChevronRight } from "lucide-react"
-import { Patrick_Hand } from "next/font/google"
-
-const notesHand = Patrick_Hand({ subsets: ["latin"], weight: "400" })
+import { FileText, Mic, MessageSquare, ListChecks, Star, Send, Inbox, Bot, User, Sparkles } from "lucide-react"
+ 
 
 export default function MeetingsAutopilot() {
   const ref = useRef(null)
@@ -110,9 +108,7 @@ export default function MeetingsAutopilot() {
     }, 300)
   }
 
-  // Mobile carousel auto-advance
-  const mobileRef = useRef<HTMLDivElement | null>(null)
-  const [mobileIndex, setMobileIndex] = useState(0)
+  // Mobile cards content
   const items = [
     {
       title: "AI Transcription",
@@ -139,57 +135,7 @@ export default function MeetingsAutopilot() {
       body: "Query your meeting like a knowledge base. Get instant answers.",
     },
   ]
-  // Mobile carousel uses exactly these 4 items
-  const loopItems = items
-
-  // Swipe hint on mobile that fades after a moment or on any scroll
-  const [showSwipeHint, setShowSwipeHint] = useState(true)
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    if (window.innerWidth >= 768) return
-    const id = window.setTimeout(() => setShowSwipeHint(false), 3000)
-    return () => window.clearTimeout(id)
-  }, [])
-
-  useEffect(() => {
-    const el = mobileRef.current
-    if (!el) return
- 
-    // Map vertical scroll to horizontal scroll on mobile only
-    const onWheel = (e: WheelEvent) => {
-      if (window.innerWidth >= 768) return
-      const absY = Math.abs(e.deltaY)
-      const absX = Math.abs(e.deltaX)
-      if (absY <= absX) return
-      e.preventDefault()
-      el.scrollBy({ left: e.deltaY, behavior: "smooth" })
-    }
-    let startY = 0
-    const onTouchStart = (e: TouchEvent) => {
-      if (window.innerWidth >= 768) return
-      startY = e.touches[0]?.clientY ?? 0
-    }
-    const onTouchMove = (e: TouchEvent) => {
-      if (window.innerWidth >= 768) return
-      const y = e.touches[0]?.clientY ?? 0
-      const dy = startY - y
-      e.preventDefault()
-      el.scrollLeft += dy
-      startY = y
-    }
-    const onScroll = () => setShowSwipeHint(false)
- 
-    el.addEventListener('wheel', onWheel, { passive: false })
-    el.addEventListener('touchstart', onTouchStart, { passive: true })
-    el.addEventListener('touchmove', onTouchMove, { passive: false })
-    el.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      el.removeEventListener('wheel', onWheel)
-      el.removeEventListener('touchstart', onTouchStart)
-      el.removeEventListener('touchmove', onTouchMove)
-      el.removeEventListener('scroll', onScroll)
-    }
-  }, [inView])
+  // No special mobile scroll behavior; stack cards vertically on mobile
 
   return (
     <section id="autopilot" className="ocean-bg py-16 md:py-24 relative overflow-hidden" ref={ref}>
@@ -215,42 +161,12 @@ export default function MeetingsAutopilot() {
           <p className="text-lg text-white/70">Meetings on Autopilot</p>
         </motion.div>
 
-        {/* Mobile: Infinite horizontal scroll carousel; Desktop: 2x2 grid */}
+        {/* Mobile: Stack 4 cards vertically; Desktop: 2x2 grid */}
         <div className="block md:hidden relative -mx-4 px-4">
-          {showSwipeHint && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
-              aria-hidden
-            >
-              <div className="flex items-center justify-center gap-3 w-4/5 max-w-[360px] rounded-full bg-white/15 border border-white/25 backdrop-blur-md py-2.5 px-4 text-white/90 shadow-lg">
-                <motion.div
-                  initial={{ x: 0 }}
-                  animate={{ x: [-10, 0, -10] }}
-                  transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="flex items-center"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </motion.div>
-                <span className="text-sm font-medium tracking-wide">Swipe</span>
-                <motion.div
-                  initial={{ x: 0 }}
-                  animate={{ x: [10, 0, 10] }}
-                  transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="flex items-center"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </motion.div>
-              </div>
-            </motion.div>
-          )}
-          <div ref={mobileRef} className="flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth no-scrollbar gap-4">
-              {loopItems.map((it, idx) => (
-              <div key={`m-${it.title}-${idx}`} className="snap-start shrink-0 w-full">
-                <div className={`relative p-5 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/20 shadow-xl overflow-hidden h-[78vh] flex flex-col`}>
+          <div className="flex flex-col gap-4">
+              {items.map((it, idx) => (
+              <div key={`m-${it.title}-${idx}`} className="w-full">
+                <div className={`relative p-5 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/20 shadow-xl overflow-hidden flex flex-col`}>
                   <div className="mb-4">
                     <div className={`${it.title === 'AI Transcription' ? 'w-10 h-10' : 'w-12 h-12'} bg-black/60 backdrop-blur-sm border border-white/20 rounded-xl flex items-center justify-center`}>
                       {/* icon */}
@@ -297,53 +213,90 @@ export default function MeetingsAutopilot() {
                         </div>
                       </div>
                     ) : it.title === 'Meeting notes' ? (
-                      <div className={`mt-2 flex-1 flex flex-col min-h-0 rounded-xl border border-white/10 bg-black/60 overflow-hidden font-light ${notesHand.className} text-[13px] md:text-[14px]`}>
-                        <div className="px-3 py-2 bg-black/70 border-b border-white/10 flex items-center justify-between flex-shrink-0"><div className="flex items-center gap-2 text-white/80 text-xs">Meeting notes</div><div className="text-[10px] text-white/50">Today</div></div>
-                        <div className="p-4 space-y-6 flex-1 min-h-0 overflow-y-auto">
-                          <div>
-                            <h4 className="text-sm text-white mb-2">About them</h4>
-                            <ul className="space-y-1.5 text-[12px] text-white/85">
-                              <li>• Series A fintech, 14-person GTM</li>
-                              <li>• Pain: budget tracking and timely follow‑ups</li>
-                            </ul>
+                      <div className="mt-2 flex-1 flex flex-col min-h-[420px] rounded-xl border border-white/10 bg-black/60 overflow-hidden font-light">
+                        {/* header - match desktop style */}
+                        <div className="px-3 py-2 bg-black/70 border-b border-white/10 flex items-center justify-between flex-shrink-0">
+                          <div className="flex items-center gap-2 text-white/80 text-xs">
+                            <FileText className="w-3.5 h-3.5 text-white/70" />
+                            Meeting notes
                           </div>
+                          <div className="text-[10px] text-white/50">Today • 2:45 AM • Jim, Michaela +5</div>
+                        </div>
+                        {/* body - scrollable like desktop content, mobile friendly */}
+                        <div className="p-4 space-y-5 flex-1 min-h-0 overflow-y-auto">
+                          {/* section */}
                           <div>
-                            <h4 className="text-sm text-white mb-2">Key takeaways</h4>
-                            <ul className="space-y-1.5 text-[12px] text-white/85">
-                              <li>• Wants hands‑off notes + tasks</li>
-                              <li>• Impressed by live objection handling</li>
-                              <li>• Timeline: go‑live in ~6 weeks</li>
-                            </ul>
+                            <h4 className="text-sm font-light text-white mb-2">About them</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                              </div>
+                            </div>
                           </div>
+
                           <div>
-                            <h4 className="text-sm text-white mb-2">Next steps</h4>
-                            <ul className="space-y-1.5 text-[12px] text-white/85">
-                              <li>• Send recap + deck</li>
-                              <li>• Share security docs</li>
-                              <li>• Schedule pilot: Tue 3pm</li>
-                            </ul>
+                            <h4 className="text-sm font-light text-white mb-2">Key takeaways</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-3/4" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-1/2" />
+                              </div>
+                            </div>
                           </div>
+
                           <div>
-                            <h4 className="text-sm text-white mb-2">Decision-making insights</h4>
-                            <ul className="space-y-1.5 text-[12px] text-white/85">
-                              <li>• Champion: Alex, PM lead</li>
-                              <li>• Approver: Finance + security</li>
-                              <li>• Success = faster follow‑ups, cleaner CRM</li>
-                            </ul>
+                            <h4 className="text-sm font-light text-white mb-2">Decision-making insights</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/6" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                              </div>
+                            </div>
                           </div>
+
                           <div>
-                            <h4 className="text-sm text-white mb-2">Budget & Timeline</h4>
-                            <ul className="space-y-1.5 text-[12px] text-white/85">
-                              <li>• Budget: awaiting approval</li>
-                              <li>• Target go‑live: ~6 weeks</li>
-                            </ul>
+                            <h4 className="text-sm font-light text-white mb-2">Budget & Timeline</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-4/5" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-3/4" />
+                              </div>
+                            </div>
                           </div>
+
                           <div>
-                            <h4 className="text-sm text-white mb-2">Risks</h4>
-                            <ul className="space-y-1.5 text-[12px] text-white/85">
-                              <li>• Budget approval pending with finance</li>
-                              <li>• HubSpot integration estimate needed</li>
-                            </ul>
+                            <h4 className="text-sm font-light text-white mb-2">Next Steps</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-2/3" />
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                                <div className="h-2 bg-white/20 rounded-full w-1/2" />
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -383,7 +336,7 @@ export default function MeetingsAutopilot() {
                         </div>
                       </div>
                     ) : it.title === 'Post-meeting actions' ? (
-                      <div className="mt-2 rounded-xl border border-white/10 bg-black/60 overflow-hidden p-3 relative font-light">
+                      <div className="mt-2 rounded-xl border border-white/10 bg-black/60 overflow-hidden p-3 relative font-light min-h-[420px]">
                         <div className="relative z-10 space-y-3">
                           {/* suggestions grid (mobile-friendly) */}
                           <div className="rounded-lg border border-white/10 bg-black/50 p-2 min-h-[7rem]">
