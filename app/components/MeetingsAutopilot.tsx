@@ -139,8 +139,8 @@ export default function MeetingsAutopilot() {
       body: "Query your meeting like a knowledge base. Get instant answers.",
     },
   ]
-  // Duplicated items enable seamless infinite scroll on mobile
-  const loopItems = useMemo(() => [...items, ...items, ...items], [items])
+  // Mobile carousel uses exactly these 4 items
+  const loopItems = items
 
   // Swipe hint on mobile that fades after a moment or on any scroll
   const [showSwipeHint, setShowSwipeHint] = useState(true)
@@ -154,27 +154,15 @@ export default function MeetingsAutopilot() {
   useEffect(() => {
     const el = mobileRef.current
     if (!el) return
-    // Center to middle copy for infinite effect
-    const centerToMiddle = () => {
-      const oneSegment = el.scrollWidth / 3
-      if (oneSegment > 0 && Math.abs(el.scrollLeft - oneSegment) > 2) {
-        el.scrollLeft = oneSegment
-      }
-    }
-    const raf = requestAnimationFrame(centerToMiddle)
-
+ 
     // Map vertical scroll to horizontal scroll on mobile only
     const onWheel = (e: WheelEvent) => {
       if (window.innerWidth >= 768) return
       const absY = Math.abs(e.deltaY)
       const absX = Math.abs(e.deltaX)
       if (absY <= absX) return
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
-      const atStart = el.scrollLeft <= 2
-      if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atStart)) {
-        e.preventDefault()
-        el.scrollBy({ left: e.deltaY, behavior: "smooth" })
-      }
+      e.preventDefault()
+      el.scrollBy({ left: e.deltaY, behavior: "smooth" })
     }
     let startY = 0
     const onTouchStart = (e: TouchEvent) => {
@@ -185,26 +173,12 @@ export default function MeetingsAutopilot() {
       if (window.innerWidth >= 768) return
       const y = e.touches[0]?.clientY ?? 0
       const dy = startY - y
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
-      const atStart = el.scrollLeft <= 2
-      if ((dy > 0 && !atEnd) || (dy < 0 && !atStart)) {
-        e.preventDefault()
-        el.scrollLeft += dy
-        startY = y
-      }
+      e.preventDefault()
+      el.scrollLeft += dy
+      startY = y
     }
-    // Recenter at edges to create the infinite loop
-    const onScroll = () => {
-      setShowSwipeHint(false)
-      const oneSegment = el.scrollWidth / 3
-      if (oneSegment <= 0) return
-      if (el.scrollLeft <= 1) {
-        el.scrollLeft = el.scrollLeft + oneSegment
-      } else if (el.scrollLeft >= oneSegment * 2 - 1) {
-        el.scrollLeft = el.scrollLeft - oneSegment
-      }
-    }
-
+    const onScroll = () => setShowSwipeHint(false)
+ 
     el.addEventListener('wheel', onWheel, { passive: false })
     el.addEventListener('touchstart', onTouchStart, { passive: true })
     el.addEventListener('touchmove', onTouchMove, { passive: false })
@@ -214,7 +188,6 @@ export default function MeetingsAutopilot() {
       el.removeEventListener('touchstart', onTouchStart)
       el.removeEventListener('touchmove', onTouchMove)
       el.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(raf)
     }
   }, [inView])
 
@@ -246,23 +219,31 @@ export default function MeetingsAutopilot() {
         <div className="block md:hidden relative -mx-4 px-4">
           {showSwipeHint && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="pointer-events-none absolute top-2 right-6 z-10"
+              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
               aria-hidden
             >
-              <div className="flex items-center gap-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md px-2 py-1 text-[10px] text-white/80 shadow-md">
-                <ChevronLeft className="w-3 h-3" />
-                <motion.span
+              <div className="flex items-center justify-center gap-3 w-4/5 max-w-[360px] rounded-full bg-white/15 border border-white/25 backdrop-blur-md py-2.5 px-4 text-white/90 shadow-lg">
+                <motion.div
                   initial={{ x: 0 }}
-                  animate={{ x: [0, 6, 0] }}
-                  transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                  animate={{ x: [-10, 0, -10] }}
+                  transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+                  className="flex items-center"
                 >
-                  Swipe
-                </motion.span>
-                <ChevronRight className="w-3 h-3" />
+                  <ChevronLeft className="w-5 h-5" />
+                </motion.div>
+                <span className="text-sm font-medium tracking-wide">Swipe</span>
+                <motion.div
+                  initial={{ x: 0 }}
+                  animate={{ x: [10, 0, 10] }}
+                  transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+                  className="flex items-center"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </motion.div>
               </div>
             </motion.div>
           )}
