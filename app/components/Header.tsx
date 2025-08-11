@@ -240,11 +240,11 @@ export const NavbarLogo = () => {
     >
       <img
         src="/logo.svg"
-        alt="SalesLift"
+        alt="Saleslift"
         width={36}
         height={36}
       />
-      <span className="font-medium text-white text-base">SalesLift</span>
+      <span className="font-medium text-white text-base">Saleslift</span>
     </a>
   );
 };

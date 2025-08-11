@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient"
 import { useState } from "react"
-import { X, ArrowRight, Lock, Mail } from "lucide-react"
+import { X, ArrowRight, Lock, Mail, Rocket } from "lucide-react"
 
 function FloatingPaths({ position }: { position: number }) {
   const paths = Array.from({ length: 36 }, (_, i) => ({
@@ -151,7 +151,7 @@ export default function Hero() {
               initial={{ clipPath: "inset(0 50% 0 50% round 999px)" }}
               animate={{ clipPath: "inset(0 0% 0 0% round 999px)" }}
               transition={{ delay: 0.35, duration: 0.7, ease: "easeOut" }}
-              className="inline-block bg-white/10 backdrop-blur-sm border border-yellow-400/40 text-white/90 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-light relative overflow-hidden"
+              className="inline-block bg-white/10 backdrop-blur-sm border border-yellow-400/40 text-white/90 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-semibold relative overflow-hidden"
             >
               {/* animated wave theme inside pill */}
               <svg viewBox="0 0 420 60" className="pointer-events-none absolute inset-0 opacity-40">
@@ -172,7 +172,7 @@ export default function Hero() {
                 </g>
               </svg>
               <span className="relative z-10">
-                The <span className="text-yellow-400 font-medium">1st</span> AI that runs sales calls end-to-end
+                The <span className="text-yellow-400">1st</span> AI that runs sales calls end-to-end
               </span>
             </motion.span>
           </motion.div>
@@ -209,6 +209,30 @@ export default function Hero() {
             Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and
             books next steps, all in real time.
           </motion.p>
+
+          {/* Product Hunt launch pill below subheading */}
+          <motion.a
+            href="https://www.producthunt.com/products/saleslift?launch=saleslift"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.5, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border shadow-sm text-sm font-medium mb-8"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(218,85,47,0.18), rgba(218,85,47,0.10))",
+              borderColor: "rgba(218,85,47,0.35)",
+              color: "#FFEDE7",
+              boxShadow: "0 0 0 1px rgba(218,85,47,0.25) inset, 0 6px 18px rgba(218,85,47,0.15)",
+            }}
+          >
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#DA552F] text-white text-[10px] font-bold">
+              PH
+            </span>
+            Launching on Product Hunt — support us
+            <Rocket className="w-4 h-4 opacity-90" />
+          </motion.a>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
