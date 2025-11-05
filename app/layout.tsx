@@ -2,6 +2,8 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Lexend } from "next/font/google"
 import "./globals.css"
+import { Toaster } from "@/components/ui/toaster"
+import { Providers } from "./providers"
 
 const lexend = Lexend({ subsets: ["latin"] })
 
@@ -82,7 +84,12 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={lexend.className}>{children}</body>
+      <body className={lexend.className}>
+        <Providers>
+          {children}
+          <Toaster />
+        </Providers>
+      </body>
     </html>
   )
 }

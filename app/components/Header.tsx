@@ -11,6 +11,8 @@ import {
 
 import React, { useRef, useState } from "react";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
+import { SignupModal } from "@/components/SignupModal";
+import { Button } from "@/components/ui/button";
 
 
 interface NavbarProps {
@@ -122,7 +124,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
     <motion.div
       onMouseLeave={() => setHovered(null)}
       className={cn(
-        "absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium text-white transition duration-200 hover:text-gray-300 lg:flex lg:space-x-2",
+        "hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium text-white transition duration-200 hover:text-gray-300 lg:flex lg:space-x-2",
         className,
       )}
     >
@@ -291,6 +293,7 @@ export const NavbarButton = ({
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [signupModalOpen, setSignupModalOpen] = useState(false);
 
   const navItems = [
     { name: "Features", link: "#features" },
@@ -299,26 +302,21 @@ export default function Header() {
     { name: "FAQ", link: "#faq" },
   ];
 
-  const openCalendly = () => {
-    if (typeof window !== 'undefined' && (window as any).Calendly) {
-      (window as any).Calendly.initPopupWidget({
-        url: 'https://calendly.com/rishivhavle21/15-mins-demo'
-      });
-    }
-  };
-
   return (
     <Navbar>
           {/* Desktop Navigation */}
       <NavBody>
         <NavbarLogo />
         <NavItems items={navItems} />
-        <button
-          className="bg-white/20 backdrop-blur-sm text-white font-semibold px-4 py-2 text-sm rounded-full hover:bg-white/30 transition-colors duration-200"
-          onClick={openCalendly}
-        >
-          Book Demo
-        </button>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            onClick={() => setSignupModalOpen(true)}
+            className="rounded-full px-5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Get Started
+          </Button>
+        </div>
       </NavBody>
 
       {/* Mobile Navigation */}
@@ -342,14 +340,19 @@ export default function Header() {
               {item.name}
             </a>
           ))}
-          <button
-            className="bg-white/20 backdrop-blur-sm text-white font-semibold px-4 py-2 text-sm w-full text-center rounded-full hover:bg-white/30 transition-colors duration-200 mt-4"
-            onClick={openCalendly}
+          <Button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              setSignupModalOpen(true);
+            }}
+            className="w-full rounded-full text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5"
           >
-            Book Demo
-          </button>
+            Get Started
+          </Button>
         </MobileNavMenu>
       </MobileNav>
+      <SignupModal open={signupModalOpen} onOpenChange={setSignupModalOpen} />
     </Navbar>
   );
 }
