@@ -111,7 +111,7 @@ export default function Features() {
             Features
           </h2>
           <p className="text-lg text-white/70 max-w-2xl mx-auto">
-            Power your sales calls with an AI rep that runs the show
+            Automate every step of candidate screening with intelligent AI
           </p>
         </motion.div>
 

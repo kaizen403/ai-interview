@@ -48,7 +48,7 @@ function FloatingPaths({ position }: { position: number }) {
 }
 
 export default function Hero() {
-  const words = "AI that Leads Your Meetings, Not Just Logs Them".split(" ")
+  const words = "Your AI Recruiter That Works 24/7".split(" ")
 
   const openCalendly = () => {
     if (typeof window !== 'undefined' && (window as any).Calendly) {
@@ -105,7 +105,7 @@ export default function Hero() {
                 </g>
               </svg>
               <span className="relative z-10">
-                The <span className="text-yellow-400">1st</span> AI that runs sales calls end-to-end
+                The <span className="text-yellow-400">smartest</span> way to screen candidates
               </span>
             </motion.span>
           </motion.div>
@@ -139,33 +139,29 @@ export default function Hero() {
             transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
             className="text-base sm:text-lg md:text-xl text-gray-900 mb-12 max-w-4xl mx-auto font-light tracking-tight leading-relaxed"
           >
-            Saleslift joins your Google Meet, speaks like a top sales rep, shares decks on cue, tackles objections, and
-            books next steps, all in real time.
+            Automate candidate screening end-to-end. Post jobs, schedule interviews, and let AI conduct natural conversations—delivering ranked recommendations while you focus on hiring the best talent.
           </motion.p>
 
-          {/* Product Hunt launch pill below subheading */}
-          <motion.a
-            href="https://www.producthunt.com/products/saleslift?launch=saleslift"
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Badge below subheading */}
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.0, duration: 0.5, ease: "easeOut" }}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border shadow-sm text-sm font-medium mb-8"
             style={{
               background:
-                "linear-gradient(180deg, rgba(218,85,47,0.18), rgba(218,85,47,0.10))",
-              borderColor: "rgba(218,85,47,0.35)",
-              color: "#FFEDE7",
-              boxShadow: "0 0 0 1px rgba(218,85,47,0.25) inset, 0 6px 18px rgba(218,85,47,0.15)",
+                "linear-gradient(180deg, rgba(59,130,246,0.18), rgba(59,130,246,0.10))",
+              borderColor: "rgba(59,130,246,0.35)",
+              color: "#E0F2FE",
+              boxShadow: "0 0 0 1px rgba(59,130,246,0.25) inset, 0 6px 18px rgba(59,130,246,0.15)",
             }}
           >
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#DA552F] text-white text-[10px] font-bold">
-              PH
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#3B82F6] text-white text-[10px] font-bold">
+              AI
             </span>
-            Launched on Product Hunt — support us
+            Powered by advanced voice & conversational AI
             <Rocket className="w-4 h-4 opacity-90" />
-          </motion.a>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

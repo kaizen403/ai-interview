@@ -50,20 +50,20 @@ const AutoIcon = ({ className }: { className?: string }) => (
 const steps = [
   {
     icon: InviteIcon,
-    title: "Invite Saleslift",
-    description: "Add it to any calendar event.",
+    title: "Post Job & Upload Candidates",
+    description: "Create job listings or upload applicant data instantly.",
     step: "1",
   },
   {
     icon: RunsIcon,
-    title: "Saleslift Runs the Call",
-    description: "Speaks, shares, and logs everything.",
+    title: "AI Conducts Interviews",
+    description: "Schedules and runs natural screening conversations automatically.",
     step: "2",
   },
   {
     icon: AutoIcon,
-    title: "Auto-Follow-Up",
-    description: "Sends recap + next steps and updates your CRM.",
+    title: "Get Ranked Insights",
+    description: "Review detailed reports with hiring recommendations and scores.",
     step: "3",
   },
 ]
@@ -91,10 +91,10 @@ export default function HowItWorks() {
           className="text-center mb-12 md:mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">
-            How Saleslift Works
+            How It Works
           </h2>
           <p className="text-lg text-white/70 max-w-2xl mx-auto">
-            Three simple steps to transform your sales meetings
+            Three simple steps to automate your hiring pipeline
           </p>
         </motion.div>
 

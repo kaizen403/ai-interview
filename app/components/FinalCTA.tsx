@@ -48,10 +48,10 @@ export default function FinalCTA() {
             </motion.div>
           )}
           <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight mb-6">
-            Want your meetings on Autopilot?
+            Ready to Transform Your Hiring?
           </h2>
           <p className="text-white/80 mb-8 md:mb-10 max-w-3xl mx-auto">
-            Saleslift runs the call, captures notes, drafts follow-ups, and updates your CRM, hands off.
+            Let AI handle candidate screening while you focus on building your dream team.
           </p>
           <div className="flex items-center justify-center">
             <button

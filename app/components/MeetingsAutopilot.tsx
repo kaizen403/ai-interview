@@ -9,16 +9,16 @@ import { FileText, Mic, MessageSquare, ListChecks, Star, Send, Inbox, Bot, User,
 export default function MeetingsAutopilot() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: "-100px" })
-  // Drag/drop state for Post-meeting actions
+  // Drag/drop state for Post-interview actions
   const [actionSuggestions, setActionSuggestions] = useState<string[]>([
-    'Write a follow up email',
-    'List action items',
-    "What's their budget?",
-    'What questions did they have?',
-    'List their objections',
-    'Schedule next meeting',
-    'How much have they raised?',
-    'Write a blog post',
+    'Send interview summary',
+    'List candidate strengths',
+    "What's their experience level?",
+    'List technical skills',
+    'Rate communication clarity',
+    'Schedule next round',
+    'Compare with job requirements',
+    'Generate hiring recommendation',
   ])
   const [basket, setBasket] = useState<string[]>([])
   const basketRef = useRef<HTMLDivElement | null>(null)
@@ -29,25 +29,26 @@ export default function MeetingsAutopilot() {
   type ChatMessage = { role: "user" | "ai"; text: string }
   const [askInput, setAskInput] = useState<string>("")
   const [askMessages, setAskMessages] = useState<ChatMessage[]>([
-    { role: "user", text: "What objections did they mention?" },
-    { role: "ai", text: "Pricing and timeline.\n• Pricing needs approvals\n• Go-live target in 6 weeks" },
+    { role: "user", text: "What are the candidate's key strengths?" },
+    { role: "ai", text: "Strong technical skills and communication.\n• 5 years React experience\n• Excellent problem-solving approach\n• Team leadership experience" },
   ])
   const askPresetAnswers = useMemo<Record<string, string>>(
     () => ({
-      "Summarize call": [
+      "Summarize interview": [
         "Summary",
-        "• Prospect: Alex at a Series A fintech; evaluating meeting tools",
-        "• Needs: budget tracking, automated follow-ups, call summaries",
-        "• Fit: Strong—hands-off rep that runs the meeting",
-        "• Outcome: Agreed to pilot; next call Tue 3pm",
+        "• Candidate: Sarah Chen, Senior Frontend Engineer with 5 years experience",
+        "• Skills: React, TypeScript, Node.js, team leadership",
+        "• Fit: Strong—excellent communication and problem-solving",
+        "• Assessment: 8.5/10 overall score",
+        "• Recommendation: Move to final round",
       ].join("\n"),
-      "List action items": [
-        "Action items",
-        "• You: Send recap + deck",
-        "• You: Share security & privacy docs",
-        "• Prospect: Loop in finance for budget sign-off",
-        "• Prospect: Provide sample data for tailored demo",
-        "• You: Propose pilot scope, success metrics, quote",
+      "List candidate strengths": [
+        "Key Strengths",
+        "• 5+ years React & TypeScript experience",
+        "• Led team of 4 developers at previous role",
+        "• Strong system design understanding",
+        "• Excellent communication and confidence",
+        "• Cultural fit: collaborative, growth mindset",
       ].join("\n"),
       "Show risks": [
         "Risks",
@@ -111,28 +112,28 @@ export default function MeetingsAutopilot() {
   // Mobile cards content
   const items = [
     {
-      title: "AI Transcription",
+      title: "AI Interview Transcription",
       icon: Mic,
-      example: "Real-time transcript captured with speaker labels and timestamps.",
-      body: "Never miss a detail. Accurate, live transcription throughout the meeting.",
+      example: "Real-time transcript with candidate responses and behavioral insights.",
+      body: "Capture every detail. Accurate transcription of screening conversations.",
     },
     {
-      title: "Meeting notes",
+      title: "Screening Report",
       icon: FileText,
-      example: "Notes: Pain points, budget, timeline, decision-maker, next steps.",
-      body: "Crisp, structured notes auto-generated and ready to share.",
+      example: "Report: Skills assessment, communication clarity, cultural fit, scores.",
+      body: "Detailed evaluation reports auto-generated with hiring recommendations.",
     },
     {
-      title: "Post-meeting actions",
+      title: "Post-interview actions",
       icon: ListChecks,
-      example: "Ready-to-send email draft: Thanks John—recap, deck link, next call Tue 3pm.",
-      body: "Follow-ups prepared instantly: emails, tasks, CRM updates.",
+      example: "Auto-send: Thank you email, schedule next round, update ATS status.",
+      body: "Automated follow-ups: emails, scheduling, and candidate tracking.",
     },
     {
       title: "Ask anything",
       icon: MessageSquare,
-      example: "Q: What objections did they mention? A: Pricing, timeline.",
-      body: "Query your meeting like a knowledge base. Get instant answers.",
+      example: "Q: What's their technical depth? A: Advanced React, solid algorithms.",
+      body: "Query interview data like a knowledge base. Get instant answers.",
     },
   ]
   // No special mobile scroll behavior; stack cards vertically on mobile
@@ -156,9 +157,9 @@ export default function MeetingsAutopilot() {
           className="text-center mb-12 md:mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-light text-white tracking-tight mb-3">
-            Everything you need for your meets
+            Complete Recruitment Automation
           </h2>
-          <p className="text-lg text-white/70">Meetings on Autopilot</p>
+          <p className="text-lg text-white/70">From Posting to Hiring Decision</p>
         </motion.div>
 
         {/* Mobile: Stack 4 cards vertically; Desktop: 2x2 grid */}
@@ -202,9 +203,9 @@ export default function MeetingsAutopilot() {
                           <div className="absolute top-0 bottom-0 left-10 w-px bg-red-300/30" />
                           <div className="relative py-2">
                             {/* transcript rows */}
-                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[00:12]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">You</span><p className="text-xs text-white/90">Welcome! I’ll walk you through a quick overview.</p></div>
-                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[02:08]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/20">Alex (Prospect)</span><p className="text-xs text-white/90">We’re exploring tools that help with <span className="text-blue-200">budget</span> tracking.</p></div>
-                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[03:16]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">You</span><p className="text-xs text-white/90">Saleslift captures notes automatically and tags <span className="text-blue-200">key moments</span>.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[00:12]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">AI Interviewer</span><p className="text-xs text-white/90">Welcome Sarah! Let's start with your experience with React. I’ll walk you through a quick overview.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[02:08]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/20">Sarah (Candidate)</span><p className="text-xs text-white/90">I've been working with React for <span className="text-blue-200">5 years</span>, focusing on component architecture.</p></div>
+                            <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[03:16]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">AI Interviewer</span><p className="text-xs text-white/90">Can you describe a <span className="text-blue-200">key moments</span>.</p></div>
                             <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[05:44]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/20">Alex (Prospect)</span><p className="text-xs text-white/90">We also need help with <span className="text-blue-200">follow‑ups</span> after calls.</p></div>
                             <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[07:22]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-400/15 text-blue-200 border border-blue-300/20">You</span><p className="text-xs text-white/90">We generate summaries, action items, and a ready email draft.</p></div>
                             <div className="flex items-start gap-2 min-h-[28px] pl-14 pr-3 py-1.5"><span className="text-[10px] text-white/50 mt-0.5">[09:31]</span><span className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 border border-white/20">Alex (Prospect)</span><p className="text-xs text-white/90">Great—can we schedule a pilot next week?</p></div>

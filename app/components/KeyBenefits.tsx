@@ -9,33 +9,33 @@ import { Calendar, MessageSquare, Shield, Share, FileText, Users } from "lucide-
 /* --------------------------------------------------------------------------- */
 const benefits = [
   {
-    title: "Accepts the invite",
-    description: "Joins as your rep, runs the call end-to-end.",
+    title: "Automated Scheduling",
+    description: "Sends invites with time slots, confirms appointments instantly.",
     icon: Calendar,
   },
   {
-    title: "Two-way conversation",
-    description: "Powered by advanced voice + generative AI.",
+    title: "Natural AI Conversations",
+    description: "Engages candidates with human-like dialogue and adaptive questions.",
     icon: MessageSquare,
   },
   {
-    title: "Reframes \"not interested\"",
-    description: "Handles objections with proven playbooks.",
+    title: "Smart Evaluation",
+    description: "Assesses skills, tone, confidence, and cultural fit automatically.",
     icon: Shield,
   },
   {
-    title: "Instantly show slides",
-    description: "PDFs or demo links on request.",
+    title: "Resume Parsing",
+    description: "Extracts and enriches candidate profiles from resumes and LinkedIn.",
     icon: Share,
   },
   {
-    title: "Real-time transcript",
-    description: "Summary → CRM + follow-up tasks.",
+    title: "Detailed Reports",
+    description: "Generates screening summaries with scores and recommendations.",
     icon: FileText,
   },
   {
-    title: "Unlimited AI reps",
-    description: "No hiring, no time-zone gaps.",
+    title: "Unlimited Capacity",
+    description: "Screen candidates 24/7 across all time zones simultaneously.",
     icon: Users,
   },
 ] as const

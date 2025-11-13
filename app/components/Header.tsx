@@ -242,11 +242,11 @@ export const NavbarLogo = () => {
     >
       <img
         src="/logo.svg"
-        alt="Saleslift"
+        alt="AI Candidate Screener"
         width={36}
         height={36}
       />
-      <span className="font-medium text-white text-base">Saleslift</span>
+      <span className="font-medium text-white text-base">AI Screener</span>
     </a>
   );
 };
