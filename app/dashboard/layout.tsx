@@ -7,7 +7,7 @@ import { Plus_Jakarta_Sans } from "next/font/google"
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"] })
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { IconHome, IconBook2, IconAdjustments, IconFileText, IconSettings, IconFlask, IconCalendar, IconBell, IconBriefcase } from "@tabler/icons-react"
+import { IconHome, IconBook2, IconAdjustments, IconFileText, IconSettings, IconFlask, IconCalendar, IconBell, IconBriefcase, IconChartBar, IconPlug, IconTrophy } from "@tabler/icons-react"
 import { useAppStore } from "@/store/appStore"
 import {
   SidebarProvider,
@@ -134,6 +134,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <NavItem href="/dashboard/documents" label="Documents" active={pathname?.startsWith("/dashboard/documents") || false} icon={IconFileText} badge={renderProgressBadge(docsPct)} />
             <NavItem href="/dashboard/job-postings" label="Job Postings" active={pathname?.startsWith("/dashboard/job-postings") || false} icon={IconBriefcase} />
             <NavItem href="/dashboard/screenings" label="Screenings" active={pathname?.startsWith("/dashboard/screenings") || false} icon={IconCalendar} />
+            <NavItem href="/dashboard/rankings" label="Rankings" active={pathname?.startsWith("/dashboard/rankings") || false} icon={IconTrophy} />
+            <NavItem href="/dashboard/analytics" label="Analytics" active={pathname?.startsWith("/dashboard/analytics") || false} icon={IconChartBar} />
+            <NavItem href="/dashboard/integrations" label="Integrations" active={pathname?.startsWith("/dashboard/integrations") || false} icon={IconPlug} />
             <NavItem href="/dashboard/settings" label="Settings" active={pathname?.startsWith("/dashboard/settings") || false} icon={IconSettings} />
           </SidebarMenu>
         </SidebarContent>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Plus, Users, Search, FileText, Linkedin, Globe, ArrowLeft, CheckCircle2, Edit, Info, Trash2, X } from "lucide-react"
+import { Plus, Users, Search, FileText, Linkedin, Globe, ArrowLeft, CheckCircle2, Edit, Info, Trash2, X, Send, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge"
 import { AgendaComponent } from "@/components/AgendaComponent"
 import { demoCandidates } from "@/lib/demoCandidates"
 import { CSVUploader } from "@/components/CSVUploader"
+import { CandidateFunnel, getDefaultFunnelStages } from "../components/CandidateFunnel"
 
 interface Candidate {
   Name: string
@@ -1209,6 +1210,7 @@ export default function ScreeningsPage() {
   const [selectedScreening, setSelectedScreening] = useState<Screening | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
   const [filterJob, setFilterJob] = useState<string>("all")
+  const [sendingInvitations, setSendingInvitations] = useState(false)
   
   // Reset page when screening or search changes
   useEffect(() => {
@@ -1377,6 +1379,49 @@ export default function ScreeningsPage() {
   const cancelCandidateEdit = () => {
     setEditingCandidate(null)
     setEditingCandidateIndex(-1)
+  }
+
+  const handleSendInvitations = async () => {
+    if (!selectedScreening) return
+    
+    const pendingCandidates = selectedScreening.candidates.filter(c => c.status === "pending")
+    
+    if (pendingCandidates.length === 0) {
+      alert("No pending candidates to invite")
+      return
+    }
+
+    setSendingInvitations(true)
+    
+    try {
+      const response = await fetch('/api/invitations/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          candidates: pendingCandidates,
+          jobPostingId: selectedScreening.jobPostingId,
+          screeningId: selectedScreening.id,
+          companyName: "Demo Inc."
+        })
+      })
+
+      const data = await response.json()
+
+      if (data.success) {
+        const updatedCandidates = selectedScreening.candidates.map(c => 
+          c.status === "pending" ? { ...c, status: "invitation-sent" as const } : c
+        )
+        setSelectedScreening({ ...selectedScreening, candidates: updatedCandidates })
+        alert(`Successfully sent ${pendingCandidates.length} invitations!`)
+      } else {
+        alert("Failed to send invitations: " + data.error)
+      }
+    } catch (error) {
+      console.error("Error sending invitations:", error)
+      alert("Failed to send invitations")
+    } finally {
+      setSendingInvitations(false)
+    }
   }
 
   return (
@@ -1630,15 +1675,37 @@ export default function ScreeningsPage() {
                   <p className="text-white/70 text-sm mt-1">{selectedScreening.jobTitle}</p>
                 </div>
               </div>
-              <Button
-                onClick={handleEditScreening}
-                variant="ghost"
-                className="border border-white/20 text-white hover:bg-white/10"
-              >
-                <Edit className="w-4 h-4 mr-2" />
-                Edit Screening
-              </Button>
+              <div className="flex items-center gap-3">
+                <Button
+                  onClick={handleSendInvitations}
+                  disabled={sendingInvitations || selectedScreening.candidates.filter(c => c.status === "pending").length === 0}
+                  className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {sendingInvitations ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4 mr-2" />
+                      Send Invitations ({selectedScreening.candidates.filter(c => c.status === "pending").length})
+                    </>
+                  )}
+                </Button>
+                <Button
+                  onClick={handleEditScreening}
+                  variant="ghost"
+                  className="border border-white/20 text-white hover:bg-white/10"
+                >
+                  <Edit className="w-4 h-4 mr-2" />
+                  Edit
+                </Button>
+              </div>
             </div>
+
+            {/* Candidate Funnel */}
+            <CandidateFunnel stages={getDefaultFunnelStages(selectedScreening.candidates)} />
 
             {/* Filters */}
             <div className="rounded-xl border border-white/20 bg-[#00172B]/90 backdrop-blur-xl p-4 flex items-center gap-4">

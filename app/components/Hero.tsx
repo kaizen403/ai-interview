@@ -139,7 +139,7 @@ export default function Hero() {
             transition={{ delay: 0.8, duration: 0.6, ease: "easeOut" }}
             className="text-base sm:text-lg md:text-xl text-gray-900 mb-12 max-w-4xl mx-auto font-light tracking-tight leading-relaxed"
           >
-            Automate candidate screening end-to-end. Post jobs, schedule interviews, and let AI conduct natural conversations—delivering ranked recommendations while you focus on hiring the best talent.
+            Your intelligent hiring companion that automates recruitment end-to-end. Companies can post jobs or upload applicants—our AI handles scheduling, conducts natural interviews, and delivers ranked hiring recommendations with your company branding.
           </motion.p>
 
           {/* Badge below subheading */}
